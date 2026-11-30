@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,29 +8,35 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
         integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
+        <script src="script.js" type="module"></script>
+
     <title>FloraDesk</title>
 </head>
-<body class="font-serif">
-     <header class="fixed top-0 left-0 w-full z-50 ">
+
+
+<body>
+
+    <!-- HEADER -->
+    <header class="sticky top-0 left-0 w-full bg-white">
         <div class="header-container flex justify-between items-center px-5 h-[60px] border-b border-gray-500 
                 max-[767px]:flex-wrap max-[767px]:h-auto max-[767px]:px-2 max-[767px]:py-2">
 
-            <!-- Logo -->
+            <!-- Logo  -->
             <div class="logo flex gap-2 items-center shrink-0">
                 <img src="./img/logo.png" alt="logo" class="w-[130px] h-[59px] ">
             </div>
 
-            <!-- Navigation -->
-            <nav class="navbar h-[40px] flex items-center">
+            <!-- Navigation  -->
+            <nav class="navbar h-[40px] flex items-center font-serial">
                 <ul class="h-full w-[300px] flex flex-wrap items-center justify-around gap-1 rounded-xl
                        max-[767px]:w-auto text-sm">
-                    <li class="active  font-semibold hover:bg-slate-800">
+                    <li class="rounded-lg px-3 py-2 font-semibold  hover:bg-slate-300">
                         <a href="index.html">Tableau de bord</a>
                     </li>
-                    <li class=" font-semibold  hover:bg-slate-800">
+                    <li class=" rounded-lg px-3 py-2 font-semibold  hover:bg-slate-300">
                         <a href="">Météo</a>
                     </li>
-                    <li class="rounded-lg px-3 py-2 font-semibold  hover:bg-slate-800">
+                    <li class="rounded-lg px-3 py-2 font-semibold  hover:bg-slate-300">
                         <a href="">Inventaire</a>
                     </li>
                 </ul>
@@ -37,11 +44,452 @@
 
         </div>
     </header>
-    
 
-    <main>
-        
+
+    <!-- MAIN -->
+    <main class="pt-[20px] px-[30px] pb-10 max-[767px]:px-4 bg-zinc-100">
+
+        <!-- DASHBOARD TITLE -->
+        <section class="pb-12">
+            <h1 class="text-2xl font-bold">Tableau de bord</h1>
+            <p class="text-gray-500 mt-1">
+                Bienvenue sur FloraDesk, gérez votre pépinière facilement.
+            </p>
+        </section>
+
+
+        <!-- KPI CARDS -->
+        <section class="statistique grid grid-cols-3 gap-4 mb-7
+                        max-[767px]:grid-cols-1">
+
+            <!-- References -->
+            <article class="flex flex-col gap-3 bg-lime-200/30 border border-[#e5e1d6] rounded-xl p-6 shadow-sm">
+                <p class="text-lg text-gray-700 font-sans">Références en stock</p>
+                <h2 id="total-references" class="text-3xl font-bold text-[#2f6040] mt-1">
+                    28
+                </h2>
+            </article>
+
+            <!-- Quantity -->
+            <article class="flex flex-col gap-3 bg-lime-200/30  border border-[#e5e1d6] rounded-xl p-6 shadow-sm">
+                <p class="text-lg text-gray-700 font-sans ">Unités en stock</p>
+                <h2 id="total-quantity" class="text-3xl font-bold text-[#2f6040] mt-1">
+                    245
+                </h2>
+            </article>
+
+            <!-- Total value -->
+            <article class="flex flex-col gap-3 bg-lime-200/30 border border-[#e5e1d6] rounded-xl p-6 shadow-sm">
+                <p class="text-gray-700 text-lg">Valeur de l'inventaire</p>
+                <h2 id="total-value" class="text-3xl font-bold text-[#2f6040] mt-1">
+                    12 480 DH
+                </h2>
+            </article>
+
+        </section>
+
+
+        <!-- WEATHER SECTION -->
+        <section id="meteo"
+            class="bg-white border border-[#e5e1d6] rounded-xl p-6 mb-10 shadow-sm bg-[url(./img/images.jpg)]">
+
+            <h2 class="text-xl font-bold mb-5 text-[#16803c]">Météo de la ferme</h2>
+
+            <div class="grid grid-cols-2 gap-6 items-center
+                        max-[767px]:grid-cols-1">
+
+                <!-- City selection -->
+                <div>
+                    <label for="city" class="block text-sm font-medium text-lg font-bold mb-1 text-lime-50">
+                        Ville
+                    </label>
+
+                    <select id="city" class="w-full max-w-[250px] border border-[#d6d2c7] rounded-lg p-3
+                               outline-none focus:ring-2 focus:ring-[#2f6040]">
+                        <option>Safi</option>
+                        <option>Casablanca</option>
+                        <option>Rabat</option>
+                        <option>Marrakech</option>
+                        <option>Agadir</option>
+                        <option>Al Hoceima</option>
+                        <option>Azilal</option>
+                        <option>Beni Mellal</option>
+                        <option>Berrechid</option>
+                        <option>Casablanca</option>
+                        <option>Chefchaouen</option>
+                        <option>Dakhla</option>
+                        <option>El Jadida</option>
+                        <option>Errachidia</option>
+                        <option>Essaouira</option>
+                        <option>Fes</option>
+                        <option>Fnideq</option>
+                        <option>Guelmim</option>
+                        <option>Guercif</option>
+                        <option>Ifrane</option>
+                        <option>Kenitra</option>
+                        <option>Khemisset</option>
+                        <option>Khouribga</option>
+                        <option>Laayoune</option>
+                        <option>Larache</option>
+                        <option>Marrakech</option>
+                        <option>Meknes</option>
+                        <option>Midelt</option>
+                        <option>Mohammedia</option>
+                        <option>Nador</option>
+                        <option>Ouarzazate</option>
+                        <option>Oujda</option>
+                        <option>Rabat</option>
+                        <option>Safi</option>
+                        <option>Sale</option>
+                        <option>Settat</option>
+                        <option>Sidi Bennour</option>
+                        <option>Sidi Ifni</option>
+                        <option>Tan-Tan</option>
+                        <option>Tanger</option>
+                        <option>Taourirt</option>
+                        <option>Taroudant</option>
+                        <option>Taza</option>
+                        <option>Tetouan</option>
+                        <option>Tiznit</option>
+                        <option>Youssoufia</option>
+                    </select>
+                </div>
+
+                <!-- Weather information -->
+                <div class="grid grid-cols-3 gap-4
+                            max-[767px]:grid-cols-1 ">
+
+                    <div class="pb-6">
+                        <p class="text-lg font-bold ">Température</p>
+                        <p id="temperature" class="text-3xl font-bold text-[#16803c]">
+                            22 °C
+                        </p>
+                    </div>
+
+                    <div>
+                        <p class="text-lg font-bold">Vent</p>
+                        <p id="wind" class="text-3xl font-bold text-[#16803c]">
+                            14 km/h
+                        </p>
+                    </div>
+
+                    <div>
+                        <p class="text-lg font-bold">Précipitations</p>
+                        <p id="precipitation" class="text-3xl font-bold text-[#16803c]">
+                            0 mm
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+        <!-- INVENTORY SECTION -->
+        <section id="inventaire">
+
+            <!-- Section title -->
+            <div class="flex justify-between items-center mb-5">
+                <h2 class="text-2xl font-bold">Inventaire</h2>
+
+                <button id="add-plant" class="bg-[#2f6040] text-white px-5 py-3 rounded-lg
+                           hover:bg-[#244c32] transition font-semibold">
+                    + Ajouter une plante
+                </button>
+            </div>
+
+
+            <!-- SEARCH AND FILTERS -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-5">
+
+                <!-- Search -->
+                <div class="col-span-2">
+                    <label for="search" class="block text-sm font-semibold mb-1">
+                        Recherche
+                    </label>
+
+                    <input type="search" id="search" placeholder="Nom commun ou scientifique" class="w-full border border-[#d6d2c7] bg-white rounded-lg p-3
+                               outline-none focus:ring-2 focus:ring-[#2f6040]">
+                </div>
+
+                <!-- Category -->
+                <div>
+                    <label for="category" class="block text-sm font-semibold mb-1">
+                        Catégorie
+                    </label>
+
+                    <select id="category" class="w-full border border-[#d6d2c7] bg-white rounded-lg p-3">
+                        <option value="all">Toutes</option>
+                        <option value="Aromatique">Aromatique</option>
+                        <option value="Plante d'intérieur">Plante d'intérieur</option>
+                        <option value="Arbre fruitier">Arbre fruitier</option>
+                        <option value="Succulente">Succulente</option>
+                    </select>
+                </div>
+
+                <!-- Sorting -->
+                <div>
+                    <label for="sort" class="block text-sm font-semibold mb-1">
+                        Trier par
+                    </label>
+
+                    <select id="sort" class="w-full border border-[#d6d2c7] bg-white rounded-lg p-3">
+                        <option value="name-asc">Nom (A-Z)</option>
+                        <option value="name-desc">Nom (Z-A)</option>
+                        <option value="price-asc">Prix croissant</option>
+                        <option value="price-desc">Prix décroissant</option>
+                        <option value="quantity-asc">Quantité croissante</option>
+                        <option value="quantity-desc">Quantité décroissante</option>
+                    </select>
+                </div>
+
+            </div>
+
+
+            <!-- PLANTS GRID -->
+            <div id="plants-container" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+
+                <!-- Plant Card 1 -->
+                <article class="bg-white rounded-xl overflow-hidden border border-[#e5e1d6] shadow-sm">
+
+                    <div class="h-[125px] bg-[#e3efdf] flex items-center justify-center">
+                        <img src="" alt="" class="w-full h-full object-cover"
+                            onerror="this.onerror=null; this.src='./img/default-img.jpg';">
+                    </div>
+
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg">Basilic</h3>
+                        <p class="text-sm text-gray-500 italic">Ocimum basilicum</p>
+
+                        <p class="text-sm text-[#2f6040] font-semibold mt-1">
+                            Aromatique
+                        </p>
+
+                        <div class="flex justify-between text-sm mt-3">
+                            <span>Quantité : 24</span>
+                            <span class="font-bold">15 DH</span>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2 mt-4">
+                            <button class="border border-[#2f6040] text-[#2f6040]
+                                           rounded-lg py-2 hover:bg-[#e3efdf]">
+                                Modifier
+                            </button>
+
+                            <button class="border border-red-400 text-red-600
+                                           rounded-lg py-2 hover:bg-red-50">
+                                Supprimer
+                            </button>
+                        </div>
+                    </div>
+                </article>
+                <!-- Plant Card 1 -->
+                <article class="bg-white rounded-xl overflow-hidden border border-[#e5e1d6] shadow-sm">
+
+                    <div class="h-[125px] bg-[#e3efdf] flex items-center justify-center">
+                        <img src="" alt="Basilic" class="w-full h-full object-cover"
+                            onerror="this.onerror=null; this.src='./img/default-img.jpg';">
+                    </div>
+
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg">Basilic</h3>
+                        <p class="text-sm text-gray-500 italic">Ocimum basilicum</p>
+
+                        <p class="text-sm text-[#2f6040] font-semibold mt-1">
+                            Aromatique
+                        </p>
+
+                        <div class="flex justify-between text-sm mt-3">
+                            <span>Quantité : 24</span>
+                            <span class="font-bold">15 DH</span>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2 mt-4">
+                            <button class="border border-[#2f6040] text-[#2f6040]
+                                           rounded-lg py-2 hover:bg-[#e3efdf]">
+                                Modifier
+                            </button>
+
+                            <button class="border border-red-400 text-red-600
+                                           rounded-lg py-2 hover:bg-red-50">
+                                Supprimer
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+
+            <!-- EMPTY STATE -->
+            <div id="empty-state" class="hidden text-center py-12">
+                <p class="text-xl font-semibold">Aucune plante trouvée 🌱</p>
+                <p class="text-gray-500 mt-2">
+                    Essayez de modifier votre recherche ou vos filtres.
+                </p>
+            </div>
+
+        </section>
+
+        <!--  condidat popup -->
+
+        <!-- MODAL AJOUTER UNE PLANTE -->
+        <section id="popup"
+            class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-3 backdrop-blur-sm">
+
+            <div class="modal w-full max-w-3xl max-h-[95vh] 
+        rounded-2xl border border-gray-200 bg-white pt-4 sm:p-8 shadow-2xl">
+
+                <!-- HEADER -->
+                <div class="mb-5 flex items-center justify-between">
+
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-seedling text-3xl text-[#28583b]"></i>
+
+                        <h2 class="text-2xl font-bold text-slate-900">
+                            Ajouter une plante
+                        </h2>
+                    </div>
+
+                    <button type="button" id="close-btn" class="flex h-10 w-10 items-center justify-center rounded-lg
+                text-2xl text-slate-900 transition hover:bg-gray-100">
+                        &times;
+                    </button>
+                </div>
+
+                <!-- FORM -->
+                <form id="plant-form" class="space-y-5" novalidate>
+
+                    <!-- ROW 1 -->
+                    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+
+                        <div>
+                            <label for="common-name" class="mb-1 block text-sm font-semibold text-slate-800">
+                                Nom commun <span class="text-red-500">*</span>
+                            </label>
+
+                            <input type="text" id="common-name" name="commonName" placeholder="Ex : Lavande" required
+                                class="w-full rounded-xl border border-gray-300 bg-white
+                        px-4 py-3 text-slate-800 outline-none transition
+                        focus:border-[#28583b] focus:ring-2 focus:ring-[#28583b]/15">
+                        </div>
+
+                        <div>
+                            <label for="scientific-name" class="mb-1 block text-sm font-semibold text-slate-800">
+                                Nom scientifique <span class="text-red-500">*</span>
+                            </label>
+
+                            <input type="text" id="scientific-name" name="scientificName"
+                                placeholder="Ex : Lavandula angustifolia" required class="w-full rounded-xl border border-gray-300 bg-white
+                        px-4 py-3 text-slate-800 outline-none transition
+                        focus:border-[#28583b] focus:ring-2 focus:ring-[#28583b]/15">
+                        </div>
+
+                    </div>
+
+                    <!-- ROW 2 -->
+                    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+
+                        <div>
+                            <label for="category" class="mb-1 block text-sm font-semibold text-slate-800">
+                                Catégorie <span class="text-red-500">*</span>
+                            </label>
+
+                            <select id="category" name="category" required class="w-full rounded-xl border border-gray-300 bg-white
+                        px-4 py-3 text-slate-800 outline-none transition
+                        focus:border-[#28583b] focus:ring-2 focus:ring-[#28583b]/15">
+
+                                <option value="" disabled selected>Choisir une catégorie</option>
+                                <option value="Aromatique">Aromatique</option>
+                                <option value="Fleur">Fleur</option>
+                                <option value="Arbre">Arbre</option>
+                                <option value="Fruit">Fruit</option>
+                                <option value="Légume">Légume</option>
+                                <option value="Ornementale">Ornementale</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="exposure" class="mb-1 block text-sm font-semibold text-slate-800">
+                                Exposition <span class="text-red-500">*</span>
+                            </label>
+
+                            <select id="exposure" name="exposure" required class="w-full rounded-xl border border-gray-300 bg-white
+                        px-4 py-3 text-slate-800 outline-none transition
+                        focus:border-[#28583b] focus:ring-2 focus:ring-[#28583b]/15">
+
+                                <option value="" disabled selected>Choisir une exposition</option>
+                                <option value="Soleil">Soleil</option>
+                                <option value="Mi-ombre">Mi-ombre</option>
+                                <option value="Ombre">Ombre</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <!-- ROW 3 -->
+                    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+
+                        <div>
+                            <label for="quantity" class="mb-1 block text-sm font-semibold text-slate-800">
+                                Quantité <span class="text-red-500">*</span>
+                            </label>
+
+                            <input type="number" id="quantity" name="quantity" min="0" placeholder="Ex : 12" required
+                                class="w-full rounded-xl border border-gray-300 bg-white
+                        px-4 py-3 text-slate-800 outline-none transition
+                        focus:border-[#28583b] focus:ring-2 focus:ring-[#28583b]/15">
+                        </div>
+
+                        <div>
+                            <label for="price" class="mb-1 block text-sm font-semibold text-slate-800">
+                                Prix unitaire (DH) <span class="text-red-500">*</span>
+                            </label>
+
+                            <input type="number" id="price" name="price" min="0" step="0.01" placeholder="Ex : 45"
+                                required class="w-full rounded-xl border border-gray-300 bg-white
+                        px-4 py-3 text-slate-800 outline-none transition
+                        focus:border-[#28583b] focus:ring-2 focus:ring-[#28583b]/15">
+                        </div>
+
+                    </div>
+
+                    <!-- IMAGE -->
+                    <div>
+                        <label for="plant-image" class="mb-1 block text-sm font-semibold text-slate-800">
+                            Image <span class="font-normal text-gray-500">(optionnelle)</span>
+                        </label>
+
+                        <input type="file" id="plant-image" name="image" accept="image/*" class="w-full cursor-pointer rounded-xl border border-gray-300
+                    bg-white text-sm text-slate-600
+                    file:mr-4 file:cursor-pointer file:rounded-lg
+                    file:border-0 file:bg-gray-100 file:px-4 file:py-3
+                    file:font-semibold file:text-slate-800
+                    hover:file:bg-gray-200">
+                    </div>
+
+                    <!-- ACTIONS -->
+                    <div class="flex justify-end gap-3 border-t border-gray-100 p-2 mb-3">
+
+                        <button type="reset" id="popup-cancel" class="rounded-xl bg-gray-100 px-6 py-3 text-sm
+                    font-semibold text-slate-800 transition hover:bg-gray-200">
+                            Annuler
+                        </button>
+
+                        <button type="submit" id="modal-submit" class="rounded-xl bg-[#28583b] px-7 py-3 text-sm
+                    font-bold text-white shadow-sm transition
+                    hover:bg-[#1f472f] active:scale-[0.98]">
+                            Ajouter
+                        </button>
+
+                    </div>
+
+                </form>
+            </div>
+        </section>
+
+
     </main>
 
 </body>
+
 </html>
