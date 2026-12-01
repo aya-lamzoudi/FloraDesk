@@ -2,21 +2,26 @@ import { loadData } from "./api.js";
 import { affichage, update, Delete } from "./display.js";
 import { validatename, validatescname, validateEmptyFlied } from "./validation.js";
 import { togglepopup } from "./interface.js";
+import {filters} from "./filters.js"
+
+
 const data = await loadData()
 const plants = data.plants
 let id = 100;
 affichage(plants);
 
+
 const modal = document.querySelector("#modal")
 const addbtn = document.querySelector("#add-plant")
-const addform = modal.querySelector("#add-plant-form")
+const addform = document.querySelector("#add-plant-form")
 const updatemodal = document.querySelector("#update-modal")
-const updateform = updatemodal.querySelector("#add-plant-form")
+const updateform = updatemodal.querySelector("#update-plant-form")
 let updateid;
 
+console.log("try",filters)
 addbtn.addEventListener("click", (e) => {
     e.stopPropagation()
-    togglepopup("Ajouter une plante", null)
+     modal.classList.remove("hidden")
 })
 modal.addEventListener("click", (e) => {
     if (e.target.id == "close-btn" || e.target.id == "popup-cancel" || e.target.id === e.currentTarget.id) {
@@ -43,7 +48,7 @@ articlecontainer.addEventListener("click", (e) => {
     console.log(id)
     console.log(e.target)
     if (e.target.id == "delete-plant") {
-        Delete(plants,updateid)
+        Delete(plants, updateid)
         affichage(plants)
     }
     if (e.target.id == "update-plant") {
@@ -118,7 +123,27 @@ updateform.addEventListener("submit", (e) => {
 })
 
 
+// filter & tri & recherche
 
+//recherch
+const input = document.querySelector("#search")
+input.addEventListener("input",(e)=>{
+    filters.recherch=input.value
+    affichage(plants)
+})
+const category=document.querySelector("#category")
+category.addEventListener("change",(e)=>{
+    filters.category=category.value
+    console.log(filters)
+    affichage(plants)
+})
+const sort=document.querySelector("#sort")
+sort.addEventListener("change",(e)=>{
+    console.log(sort.value)
+    filters.sort=sort.value
+    console.log(filters)
+    affichage(plants)
+})
 
 
 

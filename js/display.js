@@ -1,7 +1,9 @@
 
-export function affichage(arr) {
-    console.log(arr);
+import { filter } from "./filters.js";
 
+export function affichage(arr) {
+
+    arr = filter(arr);
     const container = document.querySelector("#plants-container")
     container.innerHTML = ""
     arr.forEach(element => {
@@ -52,6 +54,7 @@ export function affichage(arr) {
                     </div>
         `
         container.appendChild(article)
+        statiqtique(arr)
     });
 }
 
@@ -68,7 +71,22 @@ export function update(form, plant) {
 
 }
 
-export function Delete(plants,updateid){
+export function Delete(plants, updateid) {
     let index = plants.findIndex(element => element.id === updateid);
     plants.splice(index, 1)
+}
+
+function statiqtique(array) {
+    const totalreferences = document.querySelector("#total-references")
+    const totalquantity = document.querySelector("#total-quantity")
+    const totalvalue = document.querySelector("#total-value")
+    let reference=0;
+     array.forEach(element => {
+        if(element.quantity>0) reference++
+     });
+    totalreferences.innerText=reference
+     
+    totalquantity.innerText = array.reduce((acc,element)=> acc+element.quantity,0)
+    totalvalue.innerText=array.reduce((acc,element)=> acc+element.price*element.quantity,0).toFixed(2)
+
 }

@@ -81,8 +81,8 @@
             <!-- Total value -->
             <article class="flex flex-col gap-3 bg-lime-200/30 border border-[#e5e1d6] rounded-xl p-6 shadow-sm">
                 <p class="text-gray-700 text-lg">Valeur de l'inventaire</p>
-                <h2 id="total-value" class="text-3xl font-bold text-[#2f6040] mt-1">
-                    12 480 DH
+                <h2  class="text-3xl font-bold text-[#2f6040] mt-1">
+                    <span id="total-value">12 480</span> DH
                 </h2>
             </article>
 
@@ -373,7 +373,7 @@
                                 Quantité <span class="text-red-500">*</span>
                             </label>
 
-                            <input type="number" id="quantity" name="quantity" min="1" placeholder="Ex : 12" required
+                            <input type="number" id="quantity" name="quantity" min="0" placeholder="Ex : 12" required
                                 class="w-full rounded-xl border border-gray-300 bg-white
                         px-4 py-3 text-slate-800 outline-none transition
                         focus:border-[#28583b] focus:ring-2 focus:ring-[#28583b]/15">
@@ -476,7 +476,7 @@
                 </div>
 
                 <!-- FORM -->
-                <form id="add-plant-form" class="space-y-5" novalidate>
+                <form id="update-plant-form" class="space-y-5" novalidate>
 
                     <!-- ROW 1 -->
                     <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
@@ -558,7 +558,7 @@
                                 Quantité <span class="text-red-500">*</span>
                             </label>
 
-                            <input type="number" id="quantity" name="quantity" min="1" placeholder="Ex : 12" required
+                            <input type="number" id="quantity" name="quantity" min="0" placeholder="Ex : 12" required
                                 class="w-full rounded-xl border border-gray-300 bg-white
                         px-4 py-3 text-slate-800 outline-none transition
                         focus:border-[#28583b] focus:ring-2 focus:ring-[#28583b]/15">
