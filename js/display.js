@@ -6,6 +6,7 @@ export function affichage(arr){
     arr.forEach(element => {
         const article= document.createElement("article");
         article.className="bg-white rounded-xl overflow-hidden border border-[#e5e1d6] shadow-sm"
+        article.dataset.id=element.id
         article.innerHTML=`
         <div class="h-[125px] bg-[#e3efdf] flex items-center justify-center">
                         <img src="${element.image}" alt="" class="w-full h-full object-cover"

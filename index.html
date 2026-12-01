@@ -270,7 +270,7 @@
         <section id="modal"
             class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-3 backdrop-blur-sm">
 
-            <div class="modal w-full max-w-3xl max-h-[95vh] 
+            <div class="modal w-full max-w-3xl max-h-[95vh] overflow-y-scroll
         rounded-2xl border border-gray-200 bg-white pt-4 sm:p-8 shadow-2xl">
 
                 <!-- HEADER -->
@@ -305,6 +305,7 @@
                                 class="w-full rounded-xl border border-gray-300 bg-white
                         px-4 py-3 text-slate-800 outline-none transition
                         focus:border-[#28583b] focus:ring-2 focus:ring-[#28583b]/15">
+                            <p id="name-err" class="message mt-1 text-sm text-red-400"></p>
                         </div>
 
                         <div>
@@ -316,7 +317,9 @@
                                 placeholder="Ex : Lavandula angustifolia" required class="w-full rounded-xl border border-gray-300 bg-white
                         px-4 py-3 text-slate-800 outline-none transition
                         focus:border-[#28583b] focus:ring-2 focus:ring-[#28583b]/15">
+                            <p id="sc-name-err" class="message mt-1 text-sm text-red-400"></p>
                         </div>
+
 
                     </div>
 
@@ -340,14 +343,15 @@
                                 <option value="Légume">Légume</option>
                                 <option value="Ornementale">Ornementale</option>
                             </select>
+                            <p id="category-err" class="message mt-1 text-sm text-red-400"></p>
                         </div>
 
                         <div>
-                            <label for="exposure" class="mb-1 block text-sm font-semibold text-slate-800">
+                            <label for="exposition" class="mb-1 block text-sm font-semibold text-slate-800">
                                 Exposition <span class="text-red-500">*</span>
                             </label>
 
-                            <select id="exposure" name="exposure" required class="w-full rounded-xl border border-gray-300 bg-white
+                            <select id="exposition" name="exposition" required class="w-full rounded-xl border border-gray-300 bg-white
                         px-4 py-3 text-slate-800 outline-none transition
                         focus:border-[#28583b] focus:ring-2 focus:ring-[#28583b]/15">
 
@@ -356,6 +360,7 @@
                                 <option value="Mi-ombre">Mi-ombre</option>
                                 <option value="Ombre">Ombre</option>
                             </select>
+                            <p id="exposition-err" class="message mt-1 text-sm text-red-400"></p>
                         </div>
 
                     </div>
@@ -368,10 +373,12 @@
                                 Quantité <span class="text-red-500">*</span>
                             </label>
 
-                            <input type="number" id="quantity" name="quantity" min="0" placeholder="Ex : 12" required
+                            <input type="number" id="quantity" name="quantity" min="1" placeholder="Ex : 12" required
                                 class="w-full rounded-xl border border-gray-300 bg-white
                         px-4 py-3 text-slate-800 outline-none transition
                         focus:border-[#28583b] focus:ring-2 focus:ring-[#28583b]/15">
+
+                            <p id="quantity-err" class="message mt-1 text-sm text-red-400"></p>
                         </div>
 
                         <div>
@@ -383,22 +390,45 @@
                                 required class="w-full rounded-xl border border-gray-300 bg-white
                         px-4 py-3 text-slate-800 outline-none transition
                         focus:border-[#28583b] focus:ring-2 focus:ring-[#28583b]/15">
+                            <p id="price-err" class="message mt-1 text-sm text-red-400"></p>
                         </div>
+
 
                     </div>
 
-                    <!-- IMAGE -->
-                    <div>
-                        <label for="plant-image" class="mb-1 block text-sm font-semibold text-slate-800">
-                            Image <span class="font-normal text-gray-500">(optionnelle)</span>
-                        </label>
+                    <!-- ROW 4 -->
+                    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
 
-                        <input type="file" id="plant-image" name="image" accept="image/*" class="w-full cursor-pointer rounded-xl border border-gray-300
-                    bg-white text-sm text-slate-600
-                    file:mr-4 file:cursor-pointer file:rounded-lg
-                    file:border-0 file:bg-gray-100 file:px-4 file:py-3
-                    file:font-semibold file:text-slate-800
-                    hover:file:bg-gray-200">
+                        <!-- ARROSAGE -->
+                        <div>
+                            <label for="watering" class="mb-1 block text-sm font-semibold text-slate-800">
+                                Fréquence d'arrosage <span class="text-red-500">*</span>
+                            </label>
+
+                            <select id="watering" name="watering" required class="w-full rounded-xl border border-gray-300 bg-white
+                                px-4 py-3 text-slate-800 outline-none transition
+                                focus:border-[#28583b] focus:ring-2 focus:ring-[#28583b]/15">
+
+                                <option value="" disabled selected>Choisir la fréquence</option>
+                                <option value="Faible">Faible</option>
+                                <option value="Modéré">Modéré</option>
+                                <option value="Fréquent">Fréquent</option>
+                            </select>
+
+                            <p id="watering-err" class="message mt-1 text-sm text-red-400"></p>
+                        </div>
+
+                        <!-- IMAGE -->
+                        <div>
+                            <label for="plant-image" class="mb-1 block text-sm font-semibold text-slate-800">
+                                Image <span class="font-normal text-gray-500">(optionnelle)</span>
+                            </label>
+
+                            <input type="file" id="plant-image" name="image" accept="image/*" class="w-full cursor-pointer rounded-xl border border-gray-300
+                                    bg-white text-sm text-slate-600 file:mr-4 file:cursor-pointer file:rounded-lg file:border-0 file:bg-gray-100 file:px-4 file:py-3
+                                    file:font-semibold file:text-slate-800 hover:file:bg-gray-200">
+                        </div>
+
                     </div>
 
                     <!-- ACTIONS -->
