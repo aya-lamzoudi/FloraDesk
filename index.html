@@ -247,7 +247,7 @@
 
 
             <!-- PLANTS GRID -->
-            <div id="plants-container" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+            <div id="plants-container" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
 
                 <!-- add article (plants) -->
 
@@ -279,7 +279,7 @@
                     <div class="flex items-center gap-3">
                         <i class="fa-solid fa-seedling text-3xl text-[#28583b]"></i>
 
-                        <h2 class="text-2xl font-bold text-slate-900">
+                        <h2 id="modal-title" class="text-2xl font-bold text-slate-900">
                             Ajouter une plante
                         </h2>
                     </div>
@@ -332,16 +332,15 @@
                             </label>
 
                             <select id="category" name="category" required class="w-full rounded-xl border border-gray-300 bg-white
-                        px-4 py-3 text-slate-800 outline-none transition
-                        focus:border-[#28583b] focus:ring-2 focus:ring-[#28583b]/15">
+                                px-4 py-3 text-slate-800 outline-none transition
+                                focus:border-[#28583b] focus:ring-2 focus:ring-[#28583b]/15">
 
                                 <option value="" disabled selected>Choisir une catégorie</option>
                                 <option value="Aromatique">Aromatique</option>
-                                <option value="Fleur">Fleur</option>
-                                <option value="Arbre">Arbre</option>
-                                <option value="Fruit">Fruit</option>
-                                <option value="Légume">Légume</option>
-                                <option value="Ornementale">Ornementale</option>
+                                <option value="Plante d'intérieur">Plante d'intérieur</option>
+                                <option value="Arbre fruitier">Arbre fruitier</option>
+                                <option value="Succulente">Succulente</option>
+                                <option value="Plante ornementale">Plante ornementale</option>
                             </select>
                             <p id="category-err" class="message mt-1 text-sm text-red-400"></p>
                         </div>
@@ -352,11 +351,12 @@
                             </label>
 
                             <select id="exposition" name="exposition" required class="w-full rounded-xl border border-gray-300 bg-white
-                        px-4 py-3 text-slate-800 outline-none transition
-                        focus:border-[#28583b] focus:ring-2 focus:ring-[#28583b]/15">
+    px-4 py-3 text-slate-800 outline-none transition
+    focus:border-[#28583b] focus:ring-2 focus:ring-[#28583b]/15">
 
                                 <option value="" disabled selected>Choisir une exposition</option>
-                                <option value="Soleil">Soleil</option>
+                                <option value="Plein soleil">Plein soleil</option>
+                                <option value="Lumière indirecte">Lumière indirecte</option>
                                 <option value="Mi-ombre">Mi-ombre</option>
                                 <option value="Ombre">Ombre</option>
                             </select>
@@ -406,8 +406,8 @@
                             </label>
 
                             <select id="watering" name="watering" required class="w-full rounded-xl border border-gray-300 bg-white
-                                px-4 py-3 text-slate-800 outline-none transition
-                                focus:border-[#28583b] focus:ring-2 focus:ring-[#28583b]/15">
+                                    px-4 py-3 text-slate-800 outline-none transition
+                                    focus:border-[#28583b] focus:ring-2 focus:ring-[#28583b]/15">
 
                                 <option value="" disabled selected>Choisir la fréquence</option>
                                 <option value="Faible">Faible</option>
@@ -450,6 +450,194 @@
                 </form>
             </div>
         </section>
+
+        <!-- MODAL AJOUTER UNE PLANTE -->
+        <section id="update-modal"
+            class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-3 backdrop-blur-sm">
+
+            <div class="modal w-full max-w-3xl max-h-[95vh] overflow-y-scroll
+        rounded-2xl border border-gray-200 bg-white pt-4 sm:p-8 shadow-2xl">
+
+                <!-- HEADER -->
+                <div class="mb-5 flex items-center justify-between">
+
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-seedling text-3xl text-[#28583b]"></i>
+
+                        <h2 id="modal-title" class="text-2xl font-bold text-slate-900">
+                            Modifier une plante
+                        </h2>
+                    </div>
+
+                    <button type="button" id="close-btn" class="flex h-10 w-10 items-center justify-center rounded-lg
+                text-2xl text-slate-900 transition hover:bg-gray-100">
+                        &times;
+                    </button>
+                </div>
+
+                <!-- FORM -->
+                <form id="add-plant-form" class="space-y-5" novalidate>
+
+                    <!-- ROW 1 -->
+                    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+
+                        <div>
+                            <label for="common-name" class="mb-1 block text-sm font-semibold text-slate-800">
+                                Nom commun <span class="text-red-500">*</span>
+                            </label>
+
+                            <input type="text" id="common-name" name="commonName" placeholder="Ex : Lavande" required
+                                class="w-full rounded-xl border border-gray-300 bg-white
+                        px-4 py-3 text-slate-800 outline-none transition
+                        focus:border-[#28583b] focus:ring-2 focus:ring-[#28583b]/15">
+                            <p id="name-err" class="message mt-1 text-sm text-red-400"></p>
+                        </div>
+
+                        <div>
+                            <label for="scientific-name" class="mb-1 block text-sm font-semibold text-slate-800">
+                                Nom scientifique <span class="text-red-500">*</span>
+                            </label>
+
+                            <input type="text" id="scientific-name" name="scientificName"
+                                placeholder="Ex : Lavandula angustifolia" required class="w-full rounded-xl border border-gray-300 bg-white
+                        px-4 py-3 text-slate-800 outline-none transition
+                        focus:border-[#28583b] focus:ring-2 focus:ring-[#28583b]/15">
+                            <p id="sc-name-err" class="message mt-1 text-sm text-red-400"></p>
+                        </div>
+
+
+                    </div>
+
+                    <!-- ROW 2 -->
+                    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+
+                        <div>
+                            <label for="category" class="mb-1 block text-sm font-semibold text-slate-800">
+                                Catégorie <span class="text-red-500">*</span>
+                            </label>
+
+                            <select id="category" name="category" required class="w-full rounded-xl border border-gray-300 bg-white
+                                px-4 py-3 text-slate-800 outline-none transition
+                                focus:border-[#28583b] focus:ring-2 focus:ring-[#28583b]/15">
+
+                                <option value="" disabled selected>Choisir une catégorie</option>
+                                <option value="Aromatique">Aromatique</option>
+                                <option value="Plante d'intérieur">Plante d'intérieur</option>
+                                <option value="Arbre fruitier">Arbre fruitier</option>
+                                <option value="Succulente">Succulente</option>
+                                <option value="Plante ornementale">Plante ornementale</option>
+                            </select>
+                            <p id="category-err" class="message mt-1 text-sm text-red-400"></p>
+                        </div>
+
+                        <div>
+                            <label for="exposition" class="mb-1 block text-sm font-semibold text-slate-800">
+                                Exposition <span class="text-red-500">*</span>
+                            </label>
+
+                            <select id="exposition" name="exposition" required class="w-full rounded-xl border border-gray-300 bg-white
+    px-4 py-3 text-slate-800 outline-none transition
+    focus:border-[#28583b] focus:ring-2 focus:ring-[#28583b]/15">
+
+                                <option value="" disabled selected>Choisir une exposition</option>
+                                <option value="Plein soleil">Plein soleil</option>
+                                <option value="Lumière indirecte">Lumière indirecte</option>
+                                <option value="Mi-ombre">Mi-ombre</option>
+                                <option value="Ombre">Ombre</option>
+                            </select>
+                            <p id="exposition-err" class="message mt-1 text-sm text-red-400"></p>
+                        </div>
+
+                    </div>
+
+                    <!-- ROW 3 -->
+                    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+
+                        <div>
+                            <label for="quantity" class="mb-1 block text-sm font-semibold text-slate-800">
+                                Quantité <span class="text-red-500">*</span>
+                            </label>
+
+                            <input type="number" id="quantity" name="quantity" min="1" placeholder="Ex : 12" required
+                                class="w-full rounded-xl border border-gray-300 bg-white
+                        px-4 py-3 text-slate-800 outline-none transition
+                        focus:border-[#28583b] focus:ring-2 focus:ring-[#28583b]/15">
+
+                            <p id="quantity-err" class="message mt-1 text-sm text-red-400"></p>
+                        </div>
+
+                        <div>
+                            <label for="price" class="mb-1 block text-sm font-semibold text-slate-800">
+                                Prix unitaire (DH) <span class="text-red-500">*</span>
+                            </label>
+
+                            <input type="number" id="price" name="price" min="0" step="0.01" placeholder="Ex : 45"
+                                required class="w-full rounded-xl border border-gray-300 bg-white
+                        px-4 py-3 text-slate-800 outline-none transition
+                        focus:border-[#28583b] focus:ring-2 focus:ring-[#28583b]/15">
+                            <p id="price-err" class="message mt-1 text-sm text-red-400"></p>
+                        </div>
+
+
+                    </div>
+
+                    <!-- ROW 4 -->
+                    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+
+                        <!-- ARROSAGE -->
+                        <div>
+                            <label for="watering" class="mb-1 block text-sm font-semibold text-slate-800">
+                                Fréquence d'arrosage <span class="text-red-500">*</span>
+                            </label>
+
+                            <select id="watering" name="watering" required class="w-full rounded-xl border border-gray-300 bg-white
+                                    px-4 py-3 text-slate-800 outline-none transition
+                                    focus:border-[#28583b] focus:ring-2 focus:ring-[#28583b]/15">
+
+                                <option value="" disabled selected>Choisir la fréquence</option>
+                                <option value="Faible">Faible</option>
+                                <option value="Modéré">Modéré</option>
+                                <option value="Fréquent">Fréquent</option>
+                            </select>
+
+                            <p id="watering-err" class="message mt-1 text-sm text-red-400"></p>
+                        </div>
+
+                        <!-- IMAGE -->
+                        <div>
+                            <label for="plant-image" class="mb-1 block text-sm font-semibold text-slate-800">
+                                Image <span class="font-normal text-gray-500">(optionnelle)</span>
+                            </label>
+
+                            <input type="file" id="plant-image" name="image" accept="image/*" class="w-full cursor-pointer rounded-xl border border-gray-300
+                                    bg-white text-sm text-slate-600 file:mr-4 file:cursor-pointer file:rounded-lg file:border-0 file:bg-gray-100 file:px-4 file:py-3
+                                    file:font-semibold file:text-slate-800 hover:file:bg-gray-200">
+                        </div>
+
+                    </div>
+
+                    <!-- ACTIONS -->
+                    <div class="flex justify-end gap-3 border-t border-gray-100 p-2 mb-3">
+
+                        <button type="reset" id="popup-cancel" class="rounded-xl bg-gray-100 px-6 py-3 text-sm
+                    font-semibold text-slate-800 transition hover:bg-gray-200">
+                            Annuler
+                        </button>
+
+                        <button type="submit" id="modal-submit" class="rounded-xl bg-[#28583b] px-7 py-3 text-sm
+                    font-bold text-white shadow-sm transition
+                    hover:bg-[#1f472f] active:scale-[0.98]">
+                            Ajouter
+                        </button>
+
+                    </div>
+
+                </form>
+            </div>
+        </section>
+
+
+
         <template>
             <!-- Plant Card 1 -->
             <article class="bg-white rounded-xl overflow-hidden border border-[#e5e1d6] shadow-sm">
@@ -472,13 +660,13 @@
                         <span class="font-bold">15 DH</span>
                     </div>
 
-                    <div class="grid grid-cols-2 gap-2 mt-4">
+                    <div id="update-plant" class="grid grid-cols-2 gap-2 mt-4">
                         <button class="border border-[#2f6040] text-[#2f6040]
                                            rounded-lg py-2 hover:bg-[#e3efdf]">
                             Modifier
                         </button>
 
-                        <button class="border border-red-400 text-red-600
+                        <button id="delete-plant" class="border border-red-400 text-red-600
                                            rounded-lg py-2 hover:bg-red-50">
                             Supprimer
                         </button>

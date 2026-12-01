@@ -1,38 +1,50 @@
 
-export function affichage(arr){
+export function affichage(arr) {
     console.log(arr);
-    
-    const container=document.querySelector("#plants-container")
+
+    const container = document.querySelector("#plants-container")
+    container.innerHTML = ""
     arr.forEach(element => {
-        const article= document.createElement("article");
-        article.className="bg-white rounded-xl overflow-hidden border border-[#e5e1d6] shadow-sm"
-        article.dataset.id=element.id
-        article.innerHTML=`
+        const article = document.createElement("article");
+        article.className = "bg-white rounded-xl overflow-hidden border border-[#e5e1d6] shadow-sm"
+        article.dataset.id = element.id
+        article.innerHTML = `
         <div class="h-[125px] bg-[#e3efdf] flex items-center justify-center">
-                        <img src="${element.image}" alt="" class="w-full h-full object-cover"
+                        <img src="${element.image}" alt="" class="image-path w-full h-full object-cover"
                             onerror="this.onerror=null; this.src='./img/default-img.jpg';">
                     </div>
 
                     <div class="p-4">
-                        <h3 id="name" class="font-bold text-lg">${element.name}</h3>
-                        <p id="scientificName" class="text-sm text-gray-500 italic">${element.scientificName}</p>
+                        <h3 id="name" class="plant-name font-bold text-lg">${element.name}</h3>
+                        <p id="scientificName" class="plantsc-name text-sm text-gray-500 italic">${element.scientificName}</p>
 
-                        <p id="category" class="text-sm text-[#2f6040] font-semibold mt-1">
+                        <p id="category" class="text-sm text-[#2f6040] font-semibold m-1">
                             ${element.category}
                         </p>
+                        <div class="flex justify-between text-[13px] mt-1">
+                    
+                            <span id="exposition" class="inline-flex items-center gap-1 rounded-full
+                                px-2 py-1 font-medium bg-green-100 text-green-700">
+                                        ${element.exposition} 
+                            </span> 
+                            <p  class="inline-flex items-center gap-1 rounded-[10px]
+                                px-3 py-1 font-medium bg-indigo-100 text-indigo-700">
+                                    watering:  <span id="watering">${element.watering} </span> 
+                            </p>
 
+                        </div>
                         <div class="flex justify-between text-sm mt-3">
-                            <span id= "quantity">Quantité : ${element.quantity}</span>
-                            <span id="price" class="font-bold">${element.price} DH</span>
+                            <span>Quantité : <span  id= "quantity">${element.quantity}</span> </span>
+                            <span class="font-bold"><span id="price">${element.price}</span> DH</span>
                         </div>
 
                         <div class="grid grid-cols-2 gap-2 mt-4">
-                            <button class="border border-[#2f6040] text-[#2f6040]
+                            <button id="update-plant" class="border border-[#2f6040] text-[#2f6040]
                                            rounded-lg py-2 hover:bg-[#e3efdf]">
                                 Modifier
                             </button>
 
-                            <button class="border border-red-400 text-red-600
+                            <button id="delete-plant"  class="border border-red-400 text-red-600
                                            rounded-lg py-2 hover:bg-red-50">
                                 Supprimer
                             </button>
@@ -41,4 +53,22 @@ export function affichage(arr){
         `
         container.appendChild(article)
     });
+}
+
+
+export function update(form, plant) {
+    plant.name = form.querySelector("#common-name").value
+    plant.scientificName = form.querySelector("#scientific-name").value
+    plant.category = form.querySelector(`#category`).value
+    plant.exposition = form.querySelector(`#exposition`).value
+    plant.watering = form.querySelector(`#watering`).value
+    plant.quantity = form.querySelector(`#quantity`).value
+    plant.price = form.querySelector(`#price`).value
+    plant.image = form.querySelector(`#plant-image`).value ?? './img/default-img.jpg'
+
+}
+
+export function Delete(plants,updateid){
+    let index = plants.findIndex(element => element.id === updateid);
+    plants.splice(index, 1)
 }

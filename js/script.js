@@ -1,6 +1,7 @@
 import { loadData } from "./api.js";
-import { affichage } from "./display.js";
+import { affichage, update, Delete } from "./display.js";
 import { validatename, validatescname, validateEmptyFlied } from "./validation.js";
+import { togglepopup } from "./interface.js";
 const data = await loadData()
 const plants = data.plants
 let id = 100;
@@ -9,9 +10,13 @@ affichage(plants);
 const modal = document.querySelector("#modal")
 const addbtn = document.querySelector("#add-plant")
 const addform = modal.querySelector("#add-plant-form")
+const updatemodal = document.querySelector("#update-modal")
+const updateform = updatemodal.querySelector("#add-plant-form")
+let updateid;
+
 addbtn.addEventListener("click", (e) => {
     e.stopPropagation()
-    modal.classList.remove("hidden");
+    togglepopup("Ajouter une plante", null)
 })
 modal.addEventListener("click", (e) => {
     if (e.target.id == "close-btn" || e.target.id == "popup-cancel" || e.target.id === e.currentTarget.id) {
@@ -19,6 +24,34 @@ modal.addEventListener("click", (e) => {
     }
 })
 
+updatemodal.addEventListener("click", (e) => {
+    if (e.target.id == "close-btn" || e.target.id == "popup-cancel" || e.target.id === e.currentTarget.id) {
+        updatemodal.classList.add("hidden")
+
+    }
+})
+//event lisner sur article container
+
+
+const articlecontainer = document.querySelector("#plants-container")
+
+articlecontainer.addEventListener("click", (e) => {
+
+    let article = e.target.closest("article")
+    console.log(article)
+    updateid = article.dataset.id
+    console.log(id)
+    console.log(e.target)
+    if (e.target.id == "delete-plant") {
+        Delete(plants,updateid)
+        affichage(plants)
+    }
+    if (e.target.id == "update-plant") {
+        togglepopup(article)
+
+    }
+})
+// add form event lisner
 addform.addEventListener("submit", (e) => {
     e.preventDefault()
     validatename(addform)
@@ -45,13 +78,47 @@ addform.addEventListener("submit", (e) => {
             "watering": addform.querySelector(`#watering`).value,
             "quantity": addform.querySelector(`#quantity`).value,
             "price": addform.querySelector(`#price`).value,
-            "image": addform.querySelector(`#plant-image`).value?? './img/default-img.jpg',
+            "image": addform.querySelector(`#plant-image`).value ?? './img/default-img.jpg',
         }
         plants.push(newplant)
         affichage(plants);
         modal.classList.add("hidden")
+        addform.reset()
     }
 })
+
+// update form eventlisner
+updateform.addEventListener("submit", (e) => {
+    e.preventDefault()
+    validatename(updateform)
+    validatescname(updateform)
+    validateEmptyFlied(updateform, "category")
+    validateEmptyFlied(updateform, "exposition")
+    validateEmptyFlied(updateform, "price")
+    validateEmptyFlied(updateform, "quantity")
+    validateEmptyFlied(updateform, "watering")
+
+    // check errors
+
+    let errors = updateform.querySelectorAll(".message");
+    let haserror = Array.from(errors).some(error => error.innerText !== "")
+    console.log(haserror)
+
+    if (!haserror) {
+        plants.forEach(element => {
+            if (element.id == updateid) {
+                update(updateform, element)
+            }
+        });
+
+        affichage(plants);
+        updatemodal.classList.add("hidden")
+        updateform.reset()
+    }
+})
+
+
+
 
 
 
