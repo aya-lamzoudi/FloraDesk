@@ -11,10 +11,11 @@ export function affichage(arr) {
         article.className = "bg-white rounded-xl overflow-hidden border border-[#e5e1d6] shadow-sm"
         article.dataset.id = element.id
         article.innerHTML = `
-        <div class="h-[125px] bg-[#e3efdf] flex items-center justify-center">
+               <div class="h-[125px] bg-[#e3efdf] flex items-center justify-center relative">
+                        <span id="critique" class=" absolute bg-red-600 p-1 rounded-full top-1 right-1 text-[12px] font-bold hidden"> Stock critique </span>
                         <img src="${element.image}" alt="" class="image-path w-full h-full object-cover"
                             onerror="this.onerror=null; this.src='./img/default-img.jpg';">
-                    </div>
+                </div>
 
                     <div class="p-4">
                         <h3 id="name" class="plant-name font-bold text-lg">${element.name}</h3>
@@ -53,6 +54,7 @@ export function affichage(arr) {
                         </div>
                     </div>
         `
+        if(element.quantity>=5) article.querySelector("#critique").classList.remove("hidden")
         container.appendChild(article)
         statiqtique(arr)
     });
