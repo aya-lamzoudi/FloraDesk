@@ -4,9 +4,20 @@ import { validatename, validatescname, validateEmptyFlied } from "./validation.j
 import { togglepopup } from "./interface.js";
 import {filters} from "./filters.js"
 
+import { charger, sauvegarder } from "./localestorage.js";
 
+let plants=charger();
+console.log("local",plants)
+if(plants.length<=0){
+console.log("localstorage data")
 const data = await loadData()
-const plants = data.plants
+const plantsjson = data.plants
+//sauvgader data from json in local storage!
+sauvegarder(plantsjson)
+plants=charger();
+}
+
+
 let id = 100;
 affichage(plants);
 
@@ -49,6 +60,7 @@ articlecontainer.addEventListener("click", (e) => {
     console.log(e.target)
     if (e.target.id == "delete-plant") {
         Delete(plants, updateid)
+        sauvegarder(plants)
         affichage(plants)
     }
     if (e.target.id == "update-plant") {
@@ -86,6 +98,7 @@ addform.addEventListener("submit", (e) => {
             "image": addform.querySelector(`#plant-image`).value ?? './img/default-img.jpg',
         }
         plants.push(newplant)
+        sauvegarder(plants)
         affichage(plants);
         modal.classList.add("hidden")
         addform.reset()
@@ -115,7 +128,7 @@ updateform.addEventListener("submit", (e) => {
                 update(updateform, element)
             }
         });
-
+        sauvegarder(plants)
         affichage(plants);
         updatemodal.classList.add("hidden")
         updateform.reset()
