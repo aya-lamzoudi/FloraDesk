@@ -17,7 +17,6 @@ sauvegarder(plantsjson)
 plants=charger();
 }
 
-
 let id = 100;
 affichage(plants);
 
@@ -87,7 +86,7 @@ addform.addEventListener("submit", (e) => {
 
     if (!haserror) {
         const newplant = {
-            "id": id++,
+            "id": Date.now(),
             "name": addform.querySelector("#common-name").value,
             "scientificName": addform.querySelector("#scientific-name").value,
             "category": addform.querySelector(`#category`).value,

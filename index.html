@@ -17,7 +17,7 @@
 <body>
 
     <!-- HEADER -->
-    <header class="sticky top-0 left-0 w-full bg-white">
+    <header class="sticky top-0 left-0 w-full bg-white z-50">
         <div class="header-container flex justify-between items-center px-5 h-[60px] border-b border-gray-500 
                 max-[767px]:flex-wrap max-[767px]:h-auto max-[767px]:px-2 max-[767px]:py-2">
 
@@ -49,13 +49,35 @@
     <!-- MAIN -->
     <main class="pt-[20px] px-[30px] pb-10 max-[767px]:px-4 bg-zinc-100">
 
+
         <!-- DASHBOARD TITLE -->
-        <section class="pb-12">
-            <h1 class="text-2xl font-bold">Tableau de bord</h1>
-            <p class="text-gray-500 mt-1">
-                Bienvenue sur FloraDesk, gérez votre pépinière facilement.
-            </p>
+        <section class="mb-5 overflow-hidden shadow-[0_-4px_8px_rgba(40,88,59,0.08),0_4px_8px_rgba(40,88,59,0.08)] sm:p-7 lg:p-8 ">
+            <div class="flex items-center justify-between gap-4">
+
+                <!-- TEXT CONTENT -->
+                <div class="min-w-0">
+                    <p class="mb-2 text-xs font-semibold uppercase tracking-widest text-[#28583B]">
+                        Espace gestion
+                    </p>
+
+                    <h1 class="text-2xl font-bold tracking-tight text-[#183D2B] sm:text-3xl lg:text-4xl">
+                        Tableau de bord
+                    </h1>
+
+                    <p class="mt-2 max-w-xl text-sm leading-relaxed text-[#526B69] sm:text-base">
+                        Bienvenue sur FloraDesk, votre espace de gestion.
+                    </p>
+                </div>
+
+                <!-- ICON -->
+                <div
+                    class="bg-[#DCEEF2] flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-sm sm:h-16 sm:w-16">
+                    <i class="fa-solid fa-seedling text-xl text-[#28583B] sm:text-3xl"></i>
+                </div>
+
+            </div>
         </section>
+
 
 
         <!-- KPI CARDS -->
@@ -63,15 +85,15 @@
                         max-[767px]:grid-cols-1">
 
             <!-- References -->
-            <article class="flex flex-col gap-3 bg-lime-200/30 border border-[#e5e1d6] rounded-xl p-6 shadow-sm">
-                <p class="text-lg text-gray-700 font-sans">Références en stock</p>
+            <article class="flex flex-col gap-3  border border-[#e5e1d6] rounded-xl p-6 shadow-sm bg-[#D3E8EE]">
+                <p class="text-lg text-gray-700 font-sans ">Références en stock</p>
                 <h2 id="total-references" class="text-3xl font-bold text-[#2f6040] mt-1">
                     28
                 </h2>
             </article>
 
             <!-- Quantity -->
-            <article class="flex flex-col gap-3 bg-lime-200/30  border border-[#e5e1d6] rounded-xl p-6 shadow-sm">
+            <article class="flex flex-col gap-3 bg-[#DCEEF2]  border border-[#e5e1d6] rounded-xl p-6 shadow-sm">
                 <p class="text-lg text-gray-700 font-sans ">Unités en stock</p>
                 <h2 id="total-quantity" class="text-3xl font-bold text-[#2f6040] mt-1">
                     245
@@ -81,7 +103,7 @@
             <!-- Total value -->
             <article class="flex flex-col gap-3 bg-lime-200/30 border border-[#e5e1d6] rounded-xl p-6 shadow-sm">
                 <p class="text-gray-700 text-lg">Valeur de l'inventaire</p>
-                <h2  class="text-3xl font-bold text-[#2f6040] mt-1">
+                <h2 class="text-3xl font-bold text-[#2f6040] mt-1">
                     <span id="total-value">12 480</span> DH
                 </h2>
             </article>
@@ -90,100 +112,190 @@
 
 
         <!-- WEATHER SECTION -->
-        <section id="meteo"
-            class="bg-white border border-[#e5e1d6] rounded-xl p-6 mb-10 shadow-sm bg-[url(./img/images.jpg)]">
 
-            <h2 class="text-xl font-bold mb-5 text-[#16803c]">Météo de la ferme</h2>
+        <!-- METEO SECTION -->
+        <section id="meteo" class="mb-10 overflow-hidden rounded-2xl border border-[#e5e1d6]
+                     bg-[#e8eee4]  p-5 shadow-sm sm:p-7 ">
 
-            <div class="grid grid-cols-2 gap-6 items-center
-                        max-[767px]:grid-cols-1">
+            <!-- HEADER -->
+            <div class="mb-6 flex items-center justify-between gap-3">
 
-                <!-- City selection -->
-                <div>
-                    <label for="city" class="block text-sm font-medium text-lg font-bold mb-1 text-lime-50">
-                        Ville
-                    </label>
+                <div class="flex items-center gap-3">
+                    <!-- <div class="flex h-11 w-11 items-center justify-center
+                             rounded-xl bg-[#28583b] text-white">
+                        <i class="fa-solid fa-leaf text-xl"></i>
+                    </div> -->
 
-                    <select id="city" class="w-full max-w-[250px] border border-[#d6d2c7] rounded-lg p-3
-                               outline-none focus:ring-2 focus:ring-[#2f6040]">
-                        <option>Safi</option>
-                        <option>Casablanca</option>
-                        <option>Rabat</option>
-                        <option>Marrakech</option>
-                        <option>Agadir</option>
-                        <option>Al Hoceima</option>
-                        <option>Azilal</option>
-                        <option>Beni Mellal</option>
-                        <option>Berrechid</option>
-                        <option>Casablanca</option>
-                        <option>Chefchaouen</option>
-                        <option>Dakhla</option>
-                        <option>El Jadida</option>
-                        <option>Errachidia</option>
-                        <option>Essaouira</option>
-                        <option>Fes</option>
-                        <option>Fnideq</option>
-                        <option>Guelmim</option>
-                        <option>Guercif</option>
-                        <option>Ifrane</option>
-                        <option>Kenitra</option>
-                        <option>Khemisset</option>
-                        <option>Khouribga</option>
-                        <option>Laayoune</option>
-                        <option>Larache</option>
-                        <option>Marrakech</option>
-                        <option>Meknes</option>
-                        <option>Midelt</option>
-                        <option>Mohammedia</option>
-                        <option>Nador</option>
-                        <option>Ouarzazate</option>
-                        <option>Oujda</option>
-                        <option>Rabat</option>
-                        <option>Safi</option>
-                        <option>Sale</option>
-                        <option>Settat</option>
-                        <option>Sidi Bennour</option>
-                        <option>Sidi Ifni</option>
-                        <option>Tan-Tan</option>
-                        <option>Tanger</option>
-                        <option>Taourirt</option>
-                        <option>Taroudant</option>
-                        <option>Taza</option>
-                        <option>Tetouan</option>
-                        <option>Tiznit</option>
-                        <option>Youssoufia</option>
-                    </select>
+                    <div>
+                        <h2 class="text-xl font-bold text-[#28583b]">
+                            Safi, Morroco, Africa
+                        </h2>
+                        <p class="text-sm text-[#64745e]">
+                            Updated just now
+                        </p>
+                    </div>
                 </div>
 
-                <!-- Weather information -->
-                <div class="grid grid-cols-3 gap-4
-                            max-[767px]:grid-cols-1 ">
+                <i class="fa-solid fa-cloud-sun text-3xl text-[#28583b]"></i>
 
-                    <div class="pb-6">
-                        <p class="text-lg font-bold ">Température</p>
-                        <p id="temperature" class="text-3xl font-bold text-[#16803c]">
+            </div>
+
+
+            <!-- WEATHER CONTENT -->
+            <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
+
+                <!-- MAIN TEMPERATURE CARD -->
+                <div class="relative flex flex-col justify-between
+                  overflow-hidden rounded-2xl bg-[#28583b] p-6 text-white
+                   shadow-sm md:col-span-1 bg-[url(./img/images.jpg)]">
+
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm font-medium text-green-100">
+                            Température actuelle
+                        </span>
+
+                        <i class="fa-solid fa-sun text-2xl text-yellow-300"></i>
+                    </div>
+
+                    <div>
+                        <p id="temperature" class="text-4xl font-bold tracking-tight">
                             22 °C
                         </p>
-                    </div>
 
-                    <div>
-                        <p class="text-lg font-bold">Vent</p>
-                        <p id="wind" class="text-3xl font-bold text-[#16803c]">
-                            14 km/h
+                        <p class="mt-2 text-sm text-green-100">
+                            Safi, Maroc
                         </p>
                     </div>
+                </div>
 
-                    <div>
-                        <p class="text-lg font-bold">Précipitations</p>
-                        <p id="precipitation" class="text-3xl font-bold text-[#16803c]">
-                            0 mm
+
+                <!-- WEATHER DETAILS -->
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:col-span-2">
+
+                    <!-- WIND -->
+                    <div class="flex flex-col justify-between rounded-2xl
+                border border-[#dce5d6] bg-white p-5 shadow-sm">
+
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium text-slate-500">
+                                la vitesse du vent
+                            </span>
+
+                            <div class="flex h-10 w-10 items-center justify-center
+                        rounded-xl bg-[#e8eee4] text-[#28583b]">
+                                <i class="fa-solid fa-wind text-lg"></i>
+                            </div>
+                        </div>
+
+                        <p class="mt-5 text-3xl font-bold text-[#28583b]">
+                            <span id="wind">14</span> <span class="text-base font-medium">km/h</span>
                         </p>
+
+                    </div>
+
+
+                    <!-- PRECIPITATION -->
+                    <div
+                        class="flex flex-col justify-between rounded-2xl border border-[#dce5d6] bg-white p-5 shadow-sm">
+
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium text-slate-500">
+                                Précipitations
+                            </span>
+
+                            <div class="flex h-10 w-10 items-center justify-center
+                                  rounded-xl bg-[#e8eee4] text-[#28583b]">
+                                <i class="fa-solid fa-cloud-rain text-lg"></i>
+                            </div>
+                        </div>
+
+                        <p class="mt-5 text-3xl font-bold text-[#28583b]">
+                            <span id="precipitation">0</span> <span class="text-base font-medium">mm</span>
+                        </p>
+
                     </div>
 
                 </div>
+
+            </div>
+
+
+            <!-- CITY SELECTION -->
+            <div class="mt-5 flex flex-col gap-3 rounded-xl
+        border border-[#dce5d6] bg-white p-4 sm:flex-row
+        sm:items-center sm:justify-between">
+
+                <div class="flex items-center gap-3">
+                    <div class="flex h-10 w-10 items-center justify-center
+                rounded-xl bg-[#e8eee4] text-[#28583b]">
+                        <i class="fa-solid fa-location-dot text-lg"></i>
+                    </div>
+
+                    <div>
+                        <p class="font-semibold text-slate-800">
+                            Choisir une ville
+                        </p>
+                        <p class="text-xs text-slate-500">
+                            Modifier la localisation météo
+                        </p>
+                    </div>
+                </div>
+
+                <select id="city" class="w-full rounded-xl border border-[#d6d2c7]
+            bg-[#f8faf6] px-4 py-3 text-sm font-medium
+            text-slate-800 outline-none transition
+            focus:border-[#28583b] focus:ring-2
+            focus:ring-[#28583b]/15 sm:max-w-[220px]">
+
+                    <option value="Safi" selected>Safi</option>
+                    <option value="Casablanca">Casablanca</option>
+                    <option value="Rabat">Rabat</option>
+                    <option value="Marrakech">Marrakech</option>
+                    <option value="Agadir">Agadir</option>
+                    <option value="Al Hoceima">Al Hoceima</option>
+                    <option value="Azilal">Azilal</option>
+                    <option value="Beni Mellal">Beni Mellal</option>
+                    <option value="Berrechid">Berrechid</option>
+                    <option value="Chefchaouen">Chefchaouen</option>
+                    <option value="Dakhla">Dakhla</option>
+                    <option value="El Jadida">El Jadida</option>
+                    <option value="Errachidia">Errachidia</option>
+                    <option value="Essaouira">Essaouira</option>
+                    <option value="Fes">Fes</option>
+                    <option value="Fnideq">Fnideq</option>
+                    <option value="Guelmim">Guelmim</option>
+                    <option value="Guercif">Guercif</option>
+                    <option value="Ifrane">Ifrane</option>
+                    <option value="Kenitra">Kenitra</option>
+                    <option value="Khemisset">Khemisset</option>
+                    <option value="Khouribga">Khouribga</option>
+                    <option value="Laayoune">Laayoune</option>
+                    <option value="Larache">Larache</option>
+                    <option value="Meknes">Meknes</option>
+                    <option value="Midelt">Midelt</option>
+                    <option value="Mohammedia">Mohammedia</option>
+                    <option value="Nador">Nador</option>
+                    <option value="Ouarzazate">Ouarzazate</option>
+                    <option value="Oujda">Oujda</option>
+                    <option value="Sale">Sale</option>
+                    <option value="Settat">Settat</option>
+                    <option value="Sidi Bennour">Sidi Bennour</option>
+                    <option value="Sidi Ifni">Sidi Ifni</option>
+                    <option value="Tan-Tan">Tan-Tan</option>
+                    <option value="Tanger">Tanger</option>
+                    <option value="Taourirt">Taourirt</option>
+                    <option value="Taroudant">Taroudant</option>
+                    <option value="Taza">Taza</option>
+                    <option value="Tetouan">Tetouan</option>
+                    <option value="Tiznit">Tiznit</option>
+                    <option value="Youssoufia">Youssoufia</option>
+
+                </select>
+
             </div>
 
         </section>
+
 
         <!-- INVENTORY SECTION -->
         <section id="inventaire">

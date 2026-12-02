@@ -54,7 +54,7 @@ export function affichage(arr) {
                         </div>
                     </div>
         `
-        if(element.quantity>=5) article.querySelector("#critique").classList.remove("hidden")
+        if(element.quantity<=5) article.querySelector("#critique").classList.remove("hidden")
         container.appendChild(article)
         statiqtique(arr)
     });
