@@ -54,7 +54,7 @@ export function affichage(arr) {
                         </div>
                     </div>
         `
-        if(element.quantity<=5) article.querySelector("#critique").classList.remove("hidden")
+        if (element.quantity <= 5) article.querySelector("#critique").classList.remove("hidden")
         container.appendChild(article)
         statiqtique(arr)
     });
@@ -82,13 +82,13 @@ function statiqtique(array) {
     const totalreferences = document.querySelector("#total-references")
     const totalquantity = document.querySelector("#total-quantity")
     const totalvalue = document.querySelector("#total-value")
-    let reference=0;
-     array.forEach(element => {
-        if(element.quantity>0) reference++
-     });
-    totalreferences.innerText=reference
-     
-    totalquantity.innerText = array.reduce((acc,element)=> acc+element.quantity,0)
-    totalvalue.innerText=array.reduce((acc,element)=> acc+element.price*element.quantity,0).toFixed(2)
+    let reference = 0;
+    array.forEach(element => {
+        if (element.quantity > 0) reference++
+    });
+    totalreferences.innerText = reference
+
+    totalquantity.innerText = array.reduce((acc, element) => acc + element.quantity, 0)
+    totalvalue.innerText = array.reduce((acc, element) => acc + element.price * element.quantity, 0).toFixed(2)
 
 }

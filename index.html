@@ -51,7 +51,8 @@
 
 
         <!-- DASHBOARD TITLE -->
-        <section class="mb-5 overflow-hidden shadow-[0_-4px_8px_rgba(40,88,59,0.08),0_4px_8px_rgba(40,88,59,0.08)] sm:p-7 lg:p-8 ">
+        <section
+            class="mb-5 overflow-hidden shadow-[0_-4px_8px_rgba(40,88,59,0.08),0_4px_8px_rgba(40,88,59,0.08)] sm:p-7 lg:p-8 ">
             <div class="flex items-center justify-between gap-4">
 
                 <!-- TEXT CONTENT -->
@@ -170,11 +171,11 @@
 
 
                 <!-- WEATHER DETAILS -->
-                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:col-span-2">
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:col-span-2 ">
 
                     <!-- WIND -->
                     <div class="flex flex-col justify-between rounded-2xl
-                border border-[#dce5d6] bg-white p-5 shadow-sm">
+                        border border-[#dce5d6] bg-white p-5 shadow-sm bg-[url(./img/vent.jpg)]">
 
                         <div class="flex items-center justify-between">
                             <span class="text-sm font-medium text-slate-500">
@@ -196,7 +197,7 @@
 
                     <!-- PRECIPITATION -->
                     <div
-                        class="flex flex-col justify-between rounded-2xl border border-[#dce5d6] bg-white p-5 shadow-sm">
+                        class="flex flex-col justify-between rounded-2xl border border-[#dce5d6] bg-white p-5 shadow-sm bg-[url(./img/precipitation.jpg)]">
 
                         <div class="flex items-center justify-between">
                             <span class="text-sm font-medium text-slate-500">
@@ -221,9 +222,8 @@
 
 
             <!-- CITY SELECTION -->
-            <div class="mt-5 flex flex-col gap-3 rounded-xl
-        border border-[#dce5d6] bg-white p-4 sm:flex-row
-        sm:items-center sm:justify-between">
+            <div class="mt-5 flex flex-col gap-3 rounded-xl border border-[#dce5d6] bg-white
+                   p-4 sm:flex-row sm:items-center sm:justify-between ">
 
                 <div class="flex items-center gap-3">
                     <div class="flex h-10 w-10 items-center justify-center
@@ -747,7 +747,66 @@
                 </form>
             </div>
         </section>
+        <!-- MODAL CONFIRMATION SUPPRESSION -->
+        <section id="confirme-delete"
+            class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-3 backdrop-blur-sm">
 
+            <div id="delete-modal-content"
+                class="w-full max-w-md rounded-2xl border border-gray-200 bg-white p-6 shadow-2xl">
+
+                <!-- HEADER -->
+                <div class="mb-5 flex items-center justify-between">
+
+                    <div class="flex items-center gap-3">
+                        <div class="flex h-12 w-12 items-center justify-center rounded-full ">
+                            <i class="fa-solid fa-trash-can text-xl "></i>
+                        </div>
+
+                        <h2 class="text-xl font-bold text-slate-900">
+                            Confirmation
+                        </h2>
+                    </div>
+
+                    <button type="button" id="delete-close-btn" class="flex h-10 w-10 items-center justify-center rounded-lg
+                text-2xl text-slate-900 transition hover:bg-gray-100">
+                        &times;
+                    </button>
+
+                </div>
+
+                <!-- MESSAGE -->
+                <div class="mb-7">
+
+                    <p class="text-base font-medium text-slate-800">
+                        Êtes-vous sûr de vouloir supprimer cette plante ?
+                    </p>
+
+                    <p class="mt-2 text-sm text-gray-500">
+                        Cette action est irréversible. La plante sera définitivement supprimée de votre inventaire.
+                    </p>
+
+                </div>
+
+                <!-- ACTIONS -->
+                <div class="flex justify-end gap-3 border-t border-gray-100 pt-5">
+
+                    <button type="button" id="delete-cancel-btn" class="rounded-xl bg-gray-100 px-5 py-3 text-sm
+                font-semibold text-slate-800 transition hover:bg-gray-200">
+                        Annuler
+                    </button>
+
+                    <button type="button" id="delete-confirm-btn" class="flex items-center gap-2 rounded-xl bg-red-500 px-5 py-3
+                text-sm font-bold text-white shadow-sm transition
+                hover:bg-red-600 active:scale-[0.98]">
+
+                        <i class="fa-solid fa-trash-can"></i>
+                        Supprimer
+                    </button>
+
+                </div>
+
+            </div>
+        </section>
 
 
         <template>
