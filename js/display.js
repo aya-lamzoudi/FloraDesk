@@ -1,5 +1,6 @@
 
 import { filter } from "./filters.js";
+import { loadmetio } from "./api.js";
 
 export function affichage(arr) {
 
@@ -91,4 +92,15 @@ function statiqtique(array) {
     totalquantity.innerText = array.reduce((acc, element) => acc + element.quantity, 0)
     totalvalue.innerText = array.reduce((acc, element) => acc + element.price * element.quantity, 0).toFixed(2)
 
+}
+
+export function meteo(object,ville){
+
+    const meteo= document.querySelector("#meteo");
+    meteo.querySelector("#city-name").innerText=ville
+    meteo.querySelector(".city").innerText=ville
+    
+    meteo.querySelector("#temperature").innerText=`${object.temperature_2m}`
+    meteo.querySelector("#wind").innerText=`${object.wind_speed_10m}`
+    meteo.querySelector("#precipitation").innerText=`${object.precipitation}`
 }

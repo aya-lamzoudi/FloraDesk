@@ -1,5 +1,5 @@
-import { loadData } from "./api.js";
-import { affichage, update, Delete } from "./display.js";
+import { loadData, loadmetio } from "./api.js";
+import { affichage, update, Delete, meteo } from "./display.js";
 import { validatename, validatescname, validateEmptyFlied } from "./validation.js";
 import { togglepopup } from "./interface.js";
 import { filters } from "./filters.js"
@@ -173,6 +173,14 @@ sort.addEventListener("change", (e) => {
     affichage(plants)
 })
 
-
-
+let ville = "safi"
+let meteodata = await loadmetio(ville)
+meteo(meteodata.current,ville)
+document.querySelector("#city").addEventListener("change", async () => {
+    ville = document.querySelector("#city").value
+     meteodata = await loadmetio(ville)
+    console.log("hey")
+    console.log(meteodata.current.temperature_2m, "hioh ioh")
+    meteo(meteodata.current,ville)
+})
 
