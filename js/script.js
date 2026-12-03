@@ -87,7 +87,7 @@ articlecontainer.addEventListener("click", (e) => {
 // add form event lisner
 addform.addEventListener("submit", (e) => {
     e.preventDefault()
-    validatename(addform)
+    validatename(addform, plants)
     validatescname(addform)
     validateEmptyFlied(addform, "category")
     validateEmptyFlied(addform, "exposition")
@@ -177,9 +177,8 @@ sort.addEventListener("change", (e) => {
 async function updateWeather() {
     console.log("from updating weather");
     meteodata = charger("meteo")
-    console.log("strorage", meteodata)
-    console.log("local",meteodata)
-    const apidata = await loadmetio(meteodata.ville)
+    if (Date.now() - meteodata.lastupdate >= 30 * 60 * 1000) {
+        const apidata = await loadmetio(meteodata.ville)
         meteodata = {
             ville: meteodata.ville,
             temperature_2m: apidata.current.temperature_2m,
@@ -188,7 +187,7 @@ async function updateWeather() {
             lastupdate: Date.now()
         }
         sauvegarder(meteodata, "meteo")
-
+    }
     meteo(meteodata)
 }
 
@@ -196,16 +195,17 @@ let ville
 let meteodata
 // afficher weather
 
-    console.log("from updating weather");
-    meteodata = charger("meteo")
-    console.log("strorage", meteodata)
-    
+console.log("from updating weather");
+// meteodata = charger("meteo")
+updateWeather()
 
-    meteo(meteodata)
+
+
+// meteo(meteodata)
 
 // updateWeather()
 
-setInterval(updateWeather,  30 * 60 *5000);
+setInterval(updateWeather, 30 * 60 * 1000);
 setInterval(() => {
     if (!meteodata) meteodata = charger("meteo")
     updateWeatherdate(meteodata)
