@@ -108,18 +108,21 @@ function statiqtique(array) {
 
 export function meteo(object) {
 
+    document.querySelector("#weather-error").classList.add("hidden")
+    document.querySelector("#weather-loader").classList.add("hidden")
+    document.querySelector("#city-error").classList.add("hidden")
     const meteo = document.querySelector("#meteo");
+    meteo.querySelector("#city").value = ""
     meteo.querySelector("#city-name").innerText = object.ville
     meteo.querySelector(".city").innerText = object.ville
-    meteo.querySelector("#city").value = object.ville
     meteo.querySelector("#temperature").innerText = `${object.temperature_2m}`
     meteo.querySelector("#wind").innerText = `${object.wind_speed_10m}`
     meteo.querySelector("#precipitation").innerText = `${object.precipitation}`
     updateWeatherdate(object)
-    
+
 }
 
-export function updateWeatherdate(meteoobj){
+export function updateWeatherdate(meteoobj) {
     let minutes = Math.floor((Date.now() - meteoobj.lastupdate) / 60000);
     let seconds = Math.floor(((Date.now() - meteoobj.lastupdate) % 60000) / 1000);
     document.querySelector("#last-update").innerText = `${minutes} min ${seconds} sec`

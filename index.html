@@ -128,13 +128,13 @@
                     </div> -->
 
                     <div>
-                        <h2  class="text-xl font-bold text-[#28583b]">
+                        <h2 class="text-xl font-bold text-[#28583b]">
                             <span class="city">Safi</span>, Morroco, Africa
                         </h2>
                         <p class="mt-2 max-w-xl text-sm leading-relaxed text-[#526B69] sm:text-base">
-                        last up date <span id="last-update"> </span>
-                    </p>
-                       
+                            last up date <span id="last-update"> </span>
+                        </p>
+
                     </div>
                 </div>
 
@@ -220,15 +220,30 @@
                 </div>
 
             </div>
+            <!-- PLANT CARE ADVICE -->
+            <div class="hidden mt-5 rounded-2xl border border-green-200 bg-green-50 p-2 pl-8">
 
+                <div class="flex items-center gap-3">
+                    <div>
+                        <h3 class="font-semibold text-[#28583b]">
+                            Conseil d'entretien
+                        </h3>
+
+                        <p id="weather-advice" class="text-sm text-gray-600 mt-1">
+                            Forte chaleur : surveiller l'hydratation de vos plantes.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
 
             <!-- CITY SELECTION -->
             <div class="mt-5 flex flex-col gap-3 rounded-xl border border-[#dce5d6] bg-white
-                   p-4 sm:flex-row sm:items-center sm:justify-between ">
+            p-4 sm:flex-row sm:items-center sm:justify-between">
 
                 <div class="flex items-center gap-3">
                     <div class="flex h-10 w-10 items-center justify-center
-                rounded-xl bg-[#e8eee4] text-[#568c3f]">
+                    rounded-xl bg-[#e8eee4] text-[#568c3f]">
                         <i class="fa-solid fa-location-dot text-lg"></i>
                     </div>
 
@@ -242,56 +257,52 @@
                     </div>
                 </div>
 
-                <select id="city" class="w-full rounded-xl border border-[#d6d2c7]
-                                bg-[#f8faf6] px-4 py-3 text-sm font-medium
-                                text-slate-800 outline-none transition
-                                focus:border-[#28583b] focus:ring-2
-                                focus:ring-[#28583b]/15 sm:max-w-[220px]">
+                <form id="city-form" class="flex w-full gap-2 sm:max-w-[320px]">
 
-                    <option value="Safi" selected>Safi</option>
-                    <option value="Casablanca">Casablanca</option>
-                    <option value="Rabat">Rabat</option>
-                    <option value="Marrakech">Marrakech</option>
-                    <option value="Agadir">Agadir</option>
-                    <option value="Al Hoceima">Al Hoceima</option>
-                    <option value="Azilal">Azilal</option>
-                    <option value="Beni Mellal">Beni Mellal</option>
-                    <option value="Berrechid">Berrechid</option>
-                    <option value="Chefchaouen">Chefchaouen</option>
-                    <option value="Dakhla">Dakhla</option>
-                    <option value="El Jadida">El Jadida</option>
-                    <option value="Errachidia">Errachidia</option>
-                    <option value="Essaouira">Essaouira</option>
-                    <option value="Fes">Fes</option>
-                    <option value="Fnideq">Fnideq</option>
-                    <option value="Guelmim">Guelmim</option>
-                    <option value="Guercif">Guercif</option>
-                    <option value="Ifrane">Ifrane</option>
-                    <option value="Kenitra">Kenitra</option>
-                    <option value="Khemisset">Khemisset</option>
-                    <option value="Khouribga">Khouribga</option>
-                    <option value="Laayoune">Laayoune</option>
-                    <option value="Larache">Larache</option>
-                    <option value="Meknes">Meknes</option>
-                    <option value="Midelt">Midelt</option>
-                    <option value="Mohammedia">Mohammedia</option>
-                    <option value="Nador">Nador</option>
-                    <option value="Ouarzazate">Ouarzazate</option>
-                    <option value="Oujda">Oujda</option>
-                    <option value="Sale">Sale</option>
-                    <option value="Settat">Settat</option>
-                    <option value="Sidi Bennour">Sidi Bennour</option>
-                    <option value="Sidi Ifni">Sidi Ifni</option>
-                    <option value="Tan-Tan">Tan-Tan</option>
-                    <option value="Tanger">Tanger</option>
-                    <option value="Taourirt">Taourirt</option>
-                    <option value="Taroudant">Taroudant</option>
-                    <option value="Taza">Taza</option>
-                    <option value="Tetouan">Tetouan</option>
-                    <option value="Tiznit">Tiznit</option>
-                    <option value="Youssoufia">Youssoufia</option>
+                  <input type="text" id="city" placeholder="Ex : Safi" required class="min-w-0 flex-1 rounded-xl border border-[#d6d2c7]
+                   bg-[#f8faf6] px-4 py-3 text-sm font-medium
+                   text-slate-800 outline-none transition
+                   focus:border-[#28583b] focus:ring-2
+                   focus:ring-[#28583b]/15">
 
-                </select>
+                    <button type="submit" id="search-btn" class="rounded-xl bg-[#28583b] px-5 py-3 text-sm
+                   font-semibold text-white transition
+                   hover:bg-[#1e462e] active:scale-95">
+                        Rechercher
+                    </button>
+
+                </form>
+            </div>
+            <!-- WEATHER STATUS -->
+            <div id="weather-status" class="mt-4">
+
+                <!-- LOADER -->
+                <div id="weather-loader" class="hidden flex items-center justify-center gap-3 py-6">
+                    <div class="w-6 h-6 border-4 border-green-600 border-t-transparent rounded-full animate-spin"></div>
+                    <p class="text-sm text-gray-600">Chargement de la météo...</p>
+                </div>
+                <!-- CITY NOT FOUND -->
+                <div id="city-error"
+                    class="hidden flex items-center gap-3 rounded-xl border border-orange-200 bg-orange-50 p-4 text-orange-700">
+
+                    <div>
+                        <p class="font-bold">Ville introuvable</p>
+                        <p class="text-sm mt-1">
+                            Cette ville n'existe . Veuillez vérifier son nom.
+                        </p>
+                    </div>
+                </div>
+                <!-- ERROR MESSAGE -->
+                <div id="weather-error"
+                    class="hidden flex items-center gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-red-700">
+
+                    <div>
+                        <p class="font-semibold">Impossible de récupérer la météo</p>
+                        <p id="weather-error-message" class="text-sm ">
+                            Vérifiez votre connexion ou le nom de la ville.
+                        </p>
+                    </div>
+                </div>
 
             </div>
 
@@ -367,7 +378,7 @@
 
             </div>
 
-            
+
 
         </section>
 

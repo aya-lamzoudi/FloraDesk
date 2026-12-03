@@ -191,30 +191,31 @@ async function  updateWeather() {
         }
         sauvegarder(meteodata, "meteo")
     }
-
+    
     meteo(meteodata)
 }
 
-
-
 let ville
 let meteodata
-console.log(meteo)
+
 updateWeather() 
 
 setInterval(updateWeather , 30 * 60 * 1000);
 setInterval(()=>{
-    console.log(meteodata)
+if(!meteodata) meteodata=charger("meteo")
 updateWeatherdate(meteodata)
 } , 1000);
 
 
 
-document.querySelector("#city").addEventListener("change", async () => {
+document.querySelector("#city-form").addEventListener("submit", async (e) => {
+  e.preventDefault()
     ville = document.querySelector("#city").value
     meteodata = await loadmetio(ville)
+    if(!meteodata)return;
+    console.log("test err")
     const meteoobj = {
-        ville: ville,
+        ville: ville.toLowerCase(),
         temperature_2m: meteodata.current.temperature_2m,
         wind_speed_10m: meteodata.current.wind_speed_10m,
         precipitation: meteodata.current.precipitation,
