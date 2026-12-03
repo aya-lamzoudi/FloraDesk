@@ -23,8 +23,8 @@ export async function loadmetio(ville) {
       //    return;
       // }
       const firstrequeste = await responce.json();
-      console.log(firstrequeste.results)
-      
+      // console.log(firstrequeste.results)
+
       if(firstrequeste.results===undefined){
          console.log("not found this ville")
           document.querySelector("#weather-loader").classList.add("hidden")

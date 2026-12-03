@@ -174,45 +174,64 @@ sort.addEventListener("change", (e) => {
     affichage(plants)
 })
 
-async function  updateWeather() {
+async function updateWeather() {
     console.log("from updating weather");
-     meteodata = charger("meteo")
+    meteodata = charger("meteo")
     console.log("strorage", meteodata)
-    if (meteodata <= 0) {
-        console.log("note local")
-        ville = "safi"
-        const apidata = await loadmetio(ville)
+    console.log("local",meteodata)
+    const apidata = await loadmetio(meteodata.ville)
         meteodata = {
-            ville: ville,
+            ville: meteodata.ville,
             temperature_2m: apidata.current.temperature_2m,
             wind_speed_10m: apidata.current.wind_speed_10m,
             precipitation: apidata.current.precipitation,
             lastupdate: Date.now()
         }
         sauvegarder(meteodata, "meteo")
-    }
-    
+
+    // if (meteodata <= 0) {
+    //     console.log("note local")
+    //     ville = "safi"
+    //     const apidata = await loadmetio(ville)
+    //     meteodata = {
+    //         ville: ville,
+    //         temperature_2m: apidata.current.temperature_2m,
+    //         wind_speed_10m: apidata.current.wind_speed_10m,
+    //         precipitation: apidata.current.precipitation,
+    //         lastupdate: Date.now()
+    //     }
+    //     sauvegarder(meteodata, "meteo")
+    // }
+
     meteo(meteodata)
 }
 
 let ville
 let meteodata
+// afficher weather
 
-updateWeather() 
+    console.log("from updating weather");
+    meteodata = charger("meteo")
+    console.log("strorage", meteodata)
+    
 
-setInterval(updateWeather , 30 * 60 * 1000);
-setInterval(()=>{
-if(!meteodata) meteodata=charger("meteo")
-updateWeatherdate(meteodata)
-} , 1000);
+    meteo(meteodata)
+
+// updateWeather()
+
+setInterval(updateWeather,  30 * 60 *5000);
+setInterval(() => {
+    if (!meteodata) meteodata = charger("meteo")
+    updateWeatherdate(meteodata)
+}, 1000);
 
 
 
 document.querySelector("#city-form").addEventListener("submit", async (e) => {
-  e.preventDefault()
+    e.preventDefault()
     ville = document.querySelector("#city").value
     meteodata = await loadmetio(ville)
-    if(!meteodata)return;
+    if (!meteodata) return;
     console.log("test err")
     const meteoobj = {
         ville: ville.toLowerCase(),
