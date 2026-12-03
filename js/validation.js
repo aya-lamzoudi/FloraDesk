@@ -1,12 +1,13 @@
-export function validatename(form) {
+export function validatename(form,plants) {
 
     let name = form.querySelector("#common-name").value;
     let error = form.querySelector("#name-err");
+
     if (name === "") {
         error.innerText = "this flied should not be empty";
     } else if (!/^[a-z A-ZÀ-ÿ]{3,30}$/.test(name)) {
         error.innerText = "this name is invalid";
-    } else {
+    } else{
         error.innerText = "";
     }
 }

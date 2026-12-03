@@ -27,7 +27,8 @@ export function filter(array) {
     array = sortPlants(array, filters.sort)
     console.log(array)
     return array.filter((element) =>
-     element.name.toLowerCase().includes(filters.recherch.toLowerCase()) &&
-        filters.category == "tous" || element.category === filters.category
+     (element.name.toLowerCase().includes(filters.recherch.toLowerCase()) ||
+      element.scientificName.toLowerCase().includes(filters.recherch.toLowerCase()))
+     && filters.category == "tous" || element.category === filters.category
     )
 }
