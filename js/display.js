@@ -1,12 +1,24 @@
 
 import { filter } from "./filters.js";
-import { loadmetio } from "./api.js";
-
 export function affichage(arr) {
 
     arr = filter(arr);
+
     const container = document.querySelector("#plants-container")
     container.innerHTML = ""
+    if (arr.length <= 0) {
+        const empty = document.createElement("div")
+        empty.className = "w-full text-center py-12 col-span-full"
+        empty.innerHTML = `
+             <p class="text-xl font-semibold">Aucune plante trouvée </p>
+                <p class="text-gray-500 mt-2">
+                    Essayez de modifier votre recherche ou vos filtres.
+                </p>
+        `
+        container.appendChild(empty);
+
+        // return;
+    }
     arr.forEach(element => {
         const article = document.createElement("article");
         article.className = "bg-white rounded-xl overflow-hidden border border-[#e5e1d6] shadow-sm"
@@ -94,13 +106,21 @@ function statiqtique(array) {
 
 }
 
-export function meteo(object,ville){
+export function meteo(object) {
 
-    const meteo= document.querySelector("#meteo");
-    meteo.querySelector("#city-name").innerText=ville
-    meteo.querySelector(".city").innerText=ville
+    const meteo = document.querySelector("#meteo");
+    meteo.querySelector("#city-name").innerText = object.ville
+    meteo.querySelector(".city").innerText = object.ville
+    meteo.querySelector("#city").value = object.ville
+    meteo.querySelector("#temperature").innerText = `${object.temperature_2m}`
+    meteo.querySelector("#wind").innerText = `${object.wind_speed_10m}`
+    meteo.querySelector("#precipitation").innerText = `${object.precipitation}`
+    updateWeatherdate(object)
     
-    meteo.querySelector("#temperature").innerText=`${object.temperature_2m}`
-    meteo.querySelector("#wind").innerText=`${object.wind_speed_10m}`
-    meteo.querySelector("#precipitation").innerText=`${object.precipitation}`
+}
+
+export function updateWeatherdate(meteoobj){
+    let minutes = Math.floor((Date.now() - meteoobj.lastupdate) / 60000);
+    let seconds = Math.floor(((Date.now() - meteoobj.lastupdate) % 60000) / 1000);
+    document.querySelector("#last-update").innerText = `${minutes} min ${seconds} sec`
 }

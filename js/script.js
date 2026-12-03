@@ -1,20 +1,21 @@
 import { loadData, loadmetio } from "./api.js";
-import { affichage, update, Delete, meteo } from "./display.js";
+import { affichage, update, Delete, meteo, updateWeatherdate } from "./display.js";
 import { validatename, validatescname, validateEmptyFlied } from "./validation.js";
 import { togglepopup } from "./interface.js";
 import { filters } from "./filters.js"
 
 import { charger, sauvegarder } from "./localestorage.js";
 
-let plants = charger();
+//  get data from local storage or api
+let plants = charger("plants");
 console.log("local", plants)
 if (plants.length <= 0) {
     console.log("localstorage data")
     const data = await loadData()
     const plantsjson = data.plants
     //sauvgader data from json in local storage!
-    sauvegarder(plantsjson)
-    plants = charger();
+    sauvegarder(plantsjson, "plants")
+    plants = charger("plants");
 }
 
 let id = 100;
@@ -69,7 +70,7 @@ articlecontainer.addEventListener("click", (e) => {
                 console.log(plants.length)
                 Delete(plants, updateid)
                 console.log(plants.length)
-                sauvegarder(plants)
+                sauvegarder(plants, "plants")
                 affichage(plants)
 
                 confirm.classList.add("hidden")
@@ -113,7 +114,7 @@ addform.addEventListener("submit", (e) => {
             "image": addform.querySelector(`#plant-image`).value ?? './img/default-img.jpg',
         }
         plants.push(newplant)
-        sauvegarder(plants)
+        sauvegarder(plants, "plants")
         affichage(plants);
         modal.classList.add("hidden")
         addform.reset()
@@ -143,7 +144,7 @@ updateform.addEventListener("submit", (e) => {
                 update(updateform, element)
             }
         });
-        sauvegarder(plants)
+        sauvegarder(plants, "plants")
         affichage(plants);
         updatemodal.classList.add("hidden")
         updateform.reset()
@@ -173,14 +174,54 @@ sort.addEventListener("change", (e) => {
     affichage(plants)
 })
 
-let ville = "safi"
-let meteodata = await loadmetio(ville)
-meteo(meteodata.current,ville)
+async function  updateWeather() {
+    console.log("from updating weather");
+     meteodata = charger("meteo")
+    console.log("strorage", meteodata)
+    if (meteodata <= 0) {
+        console.log("note local")
+        ville = "safi"
+        const apidata = await loadmetio(ville)
+        meteodata = {
+            ville: ville,
+            temperature_2m: apidata.current.temperature_2m,
+            wind_speed_10m: apidata.current.wind_speed_10m,
+            precipitation: apidata.current.precipitation,
+            lastupdate: Date.now()
+        }
+        sauvegarder(meteodata, "meteo")
+    }
+
+    meteo(meteodata)
+}
+
+
+
+let ville
+let meteodata
+console.log(meteo)
+updateWeather() 
+
+setInterval(updateWeather , 30 * 60 * 1000);
+setInterval(()=>{
+    console.log(meteodata)
+updateWeatherdate(meteodata)
+} , 1000);
+
+
+
 document.querySelector("#city").addEventListener("change", async () => {
     ville = document.querySelector("#city").value
-     meteodata = await loadmetio(ville)
-    console.log("hey")
-    console.log(meteodata.current.temperature_2m, "hioh ioh")
-    meteo(meteodata.current,ville)
+    meteodata = await loadmetio(ville)
+    const meteoobj = {
+        ville: ville,
+        temperature_2m: meteodata.current.temperature_2m,
+        wind_speed_10m: meteodata.current.wind_speed_10m,
+        precipitation: meteodata.current.precipitation,
+        lastupdate: Date.now()
+    }
+    sauvegarder(meteoobj, "meteo")
+    meteodata = charger("meteo")
+    meteo(meteodata)
 })
 

@@ -52,8 +52,8 @@
 
         <!-- DASHBOARD TITLE -->
         <section
-            class="mb-5 overflow-hidden shadow-[0_-4px_8px_rgba(40,88,59,0.08),0_4px_8px_rgba(40,88,59,0.08)] sm:p-7 lg:p-8 ">
-            <div class="flex items-center justify-between gap-4">
+            class="mb-5 overflow-hidden shadow-[0_-4px_8px_rgba(40,88,59,0.08),0_4px_8px_rgba(40,88,59,0.08)] sm:p-7 ">
+            <div class="flex items-center justify-between gap-4 p-3">
 
                 <!-- TEXT CONTENT -->
                 <div class="min-w-0">
@@ -131,11 +131,14 @@
                         <h2  class="text-xl font-bold text-[#28583b]">
                             <span class="city">Safi</span>, Morroco, Africa
                         </h2>
+                        <p class="mt-2 max-w-xl text-sm leading-relaxed text-[#526B69] sm:text-base">
+                        last up date <span id="last-update"> </span>
+                    </p>
                        
                     </div>
                 </div>
 
-                <i class="fa-solid fa-cloud-sun text-3xl text-[#28583b]"></i>
+                <i class="fa-solid fa-cloud-sun text-3xl text-[#568c3f]"></i>
 
             </div>
 
@@ -176,17 +179,17 @@
                         border border-[#dce5d6] bg-white p-5 shadow-sm bg-[url(./img/vent.jpg)]">
 
                         <div class="flex items-center justify-between">
-                            <span class="text-sm font-medium text-slate-500">
+                            <span class="text-sm font-medium ">
                                 la vitesse du vent
                             </span>
 
                             <div class="flex h-10 w-10 items-center justify-center
-                                       rounded-xl bg-[#e8eee4] text-[#28583b]">
+                                       rounded-xl bg-[#e8eee4] text-[#568c3f]">
                                 <i class="fa-solid fa-wind text-lg"></i>
                             </div>
                         </div>
 
-                        <p class="mt-5 text-3xl font-bold text-[#28583b]">
+                        <p class="mt-5 text-3xl font-bold ">
                             <span id="wind">14</span> <span class="text-base font-medium">km/h</span>
                         </p>
 
@@ -198,17 +201,17 @@
                         class="flex flex-col justify-between rounded-2xl border border-[#dce5d6] bg-white p-5 shadow-sm bg-[url(./img/precipitation.jpg)]">
 
                         <div class="flex items-center justify-between">
-                            <span class="text-sm font-medium text-slate-500">
+                            <span class="text-sm font-medium text-white">
                                 Précipitations
                             </span>
 
                             <div class="flex h-10 w-10 items-center justify-center
-                                  rounded-xl bg-[#e8eee4] text-[#28583b]">
+                                  rounded-xl bg-[#e8eee4] text-[#568c3f]">
                                 <i class="fa-solid fa-cloud-rain text-lg"></i>
                             </div>
                         </div>
 
-                        <p class="mt-5 text-3xl font-bold text-[#28583b]">
+                        <p class="mt-5 text-3xl font-bold text-[#568c3f]">
                             <span id="precipitation">0</span> <span class="text-base font-medium">mm</span>
                         </p>
 
@@ -225,7 +228,7 @@
 
                 <div class="flex items-center gap-3">
                     <div class="flex h-10 w-10 items-center justify-center
-                rounded-xl bg-[#e8eee4] text-[#28583b]">
+                rounded-xl bg-[#e8eee4] text-[#568c3f]">
                         <i class="fa-solid fa-location-dot text-lg"></i>
                     </div>
 
@@ -302,7 +305,7 @@
             <div class="flex justify-between items-center mb-5">
                 <h2 class="text-2xl font-bold">Inventaire</h2>
 
-                <button id="add-plant" class="bg-[#2f6040] text-white px-5 py-3 rounded-lg
+                <button id="add-plant" class="bg-[#568c3f] text-white px-5 py-3 rounded-lg
                            hover:bg-[#244c32] transition font-semibold">
                     + Ajouter une plante
                 </button>
@@ -364,13 +367,7 @@
 
             </div>
 
-            <!-- EMPTY STATE -->
-            <div id="empty-state" class="hidden text-center py-12">
-                <p class="text-xl font-semibold">Aucune plante trouvée 🌱</p>
-                <p class="text-gray-500 mt-2">
-                    Essayez de modifier votre recherche ou vos filtres.
-                </p>
-            </div>
+            
 
         </section>
 
@@ -808,6 +805,13 @@
 
 
         <template>
+            <!-- EMPTY STATE -->
+            <div id="empty-state" class="hidden text-center py-12">
+                <p class="text-xl font-semibold">Aucune plante trouvée </p>
+                <p class="text-gray-500 mt-2">
+                    Essayez de modifier votre recherche ou vos filtres.
+                </p>
+            </div>
             <!-- Plant Card 1 -->
             <article class="bg-white rounded-xl overflow-hidden border border-[#e5e1d6] shadow-sm">
 
