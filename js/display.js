@@ -31,7 +31,7 @@ export function affichage(arr) {
                 </div>
 
                     <div class="p-4">
-                        <h3 id="name" class="plant-name font-bold text-lg">${element.name}</h3>
+                        <h3 id="name" class="plant-name font-bold text-lg h-[50px] flex items-center">${element.name}</h3>
                         <p id="scientificName" class="plantsc-name text-sm text-gray-500 italic">${element.scientificName}</p>
 
                         <p id="category" class="text-sm text-[#2f6040] font-semibold m-1">
@@ -120,7 +120,9 @@ export function meteo(object) {
     meteo.querySelector("#temperature").innerText = `${object.temperature_2m}`
     meteo.querySelector("#wind").innerText = `${object.wind_speed_10m}`
     meteo.querySelector("#precipitation").innerText = `${object.precipitation}`
+    document.querySelector("#weather-advice").innerText=advice(object.temperature_2m, object.precipitation, object.wind_speed_10m)
     updateWeatherdate(object)
+
 
 }
 
@@ -128,4 +130,25 @@ export function updateWeatherdate(meteoobj) {
     let minutes = Math.floor((Date.now() - meteoobj.lastupdate) / 60000);
     let seconds = Math.floor(((Date.now() - meteoobj.lastupdate) % 60000) / 1000);
     document.querySelector("#last-update").innerText = `${minutes} min ${seconds} sec`
+}
+
+function advice(temperature, precipitation, windSpeed) {
+
+    if (precipitation >= 5) {
+        return "Risque de pluie : réduire l'arrosage extérieur";
+    }
+
+    if (temperature >= 35) {
+        return "Forte chaleur : surveiller l'hydratation";
+    }
+
+    if (temperature <= 5) {
+        return "Risque de froid : protéger les plantes sensibles";
+    }
+
+    if (windSpeed >= 30) {
+        return "Vent fort : protéger les plantes fragiles";
+    }
+
+    return "Conditions favorables : maintenir l'entretien habituel";
 }

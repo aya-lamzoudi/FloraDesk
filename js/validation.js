@@ -2,8 +2,11 @@ export function validatename(form,plants) {
 
     let name = form.querySelector("#common-name").value;
     let error = form.querySelector("#name-err");
-
-    if (name === "") {
+    let found= plants.some((element)=>element.name.toLowerCase() === name.toLowerCase())
+    console.log(found)
+     if(found){
+        error.innerText = "this plante is already exist";
+     } else if (name === "") {
         error.innerText = "this flied should not be empty";
     } else if (!/^[a-z A-ZÀ-ÿ]{3,30}$/.test(name)) {
         error.innerText = "this name is invalid";
