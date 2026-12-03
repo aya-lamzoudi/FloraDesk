@@ -82,7 +82,8 @@ export function update(form, plant) {
     plant.watering = form.querySelector(`#watering`).value
     plant.quantity = form.querySelector(`#quantity`).value
     plant.price = form.querySelector(`#price`).value
-    plant.image = form.querySelector(`#plant-image`).value ?? './img/default-img.jpg'
+    if (form.querySelector(`#plant-image`).value !== "") plant.image = form.querySelector(`#plant-image`).value
+
 
 }
 

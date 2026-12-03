@@ -189,20 +189,6 @@ async function updateWeather() {
         }
         sauvegarder(meteodata, "meteo")
 
-    // if (meteodata <= 0) {
-    //     console.log("note local")
-    //     ville = "safi"
-    //     const apidata = await loadmetio(ville)
-    //     meteodata = {
-    //         ville: ville,
-    //         temperature_2m: apidata.current.temperature_2m,
-    //         wind_speed_10m: apidata.current.wind_speed_10m,
-    //         precipitation: apidata.current.precipitation,
-    //         lastupdate: Date.now()
-    //     }
-    //     sauvegarder(meteodata, "meteo")
-    // }
-
     meteo(meteodata)
 }
 
