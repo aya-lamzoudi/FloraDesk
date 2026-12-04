@@ -29,6 +29,6 @@ export function filter(array) {
     return array.filter((element) =>
      (element.name.toLowerCase().includes(filters.recherch.toLowerCase()) ||
       element.scientificName.toLowerCase().includes(filters.recherch.toLowerCase()))
-     && filters.category == "tous" || element.category === filters.category
+     && (filters.category == "tous" || element.category === filters.category)
     )
 }
