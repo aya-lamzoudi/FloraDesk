@@ -26,8 +26,8 @@ export function affichage(arr) {
         article.innerHTML = `
                <div class="h-[125px] bg-[#e3efdf] flex items-center justify-center relative">
                         <span id="critique" class=" absolute bg-red-600 p-1 rounded-full top-1 right-1 text-[12px] font-bold hidden"> Stock critique </span>
-                        <img src="${element.image}" alt="" class="image-path w-full h-full object-cover"
-                            onerror="this.onerror=null; this.src='./img/default-img.jpg';">
+                        <img src="${element.image}" alt="${element.name}" class="image-path w-full h-full object-cover"
+                            onerror="this.onerror=null; this.src='./img/default-img.png';">
                 </div>
 
                     <div class="p-4">
@@ -121,8 +121,8 @@ export function meteo(object) {
     meteo.querySelector("#wind").innerText = `${object.wind_speed_10m}`
     meteo.querySelector("#precipitation").innerText = `${object.precipitation}`
     document.querySelector("#weather-advice").innerText=advice(object.temperature_2m, object.precipitation, object.wind_speed_10m)
-    updateWeatherdate(object)
 
+    updateWeatherdate(object)
 
 }
 
@@ -134,7 +134,7 @@ export function updateWeatherdate(meteoobj) {
 
 function advice(temperature, precipitation, windSpeed) {
 
-    if (precipitation >= 5) {
+    if (precipitation >= 10) {
         return "Risque de pluie : réduire l'arrosage extérieur";
     }
 

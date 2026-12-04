@@ -1,7 +1,7 @@
 import { loadData, loadmetio } from "./api.js";
 import { affichage, update, Delete, meteo, updateWeatherdate } from "./display.js";
 import { validatename, validatescname, validateEmptyFlied } from "./validation.js";
-import { togglepopup } from "./interface.js";
+import { togglepopup, showsuccess } from "./interface.js";
 import { filters } from "./filters.js"
 
 import { charger, sauvegarder } from "./localestorage.js";
@@ -111,12 +111,13 @@ addform.addEventListener("submit", (e) => {
             "watering": addform.querySelector(`#watering`).value,
             "quantity": addform.querySelector(`#quantity`).value,
             "price": addform.querySelector(`#price`).value,
-            "image": addform.querySelector(`#plant-image`).value ?? './img/default-img.jpg',
+            "image": addform.querySelector(`#plant-image`).value ?? './img/default-img.png',
         }
         plants.push(newplant)
         sauvegarder(plants, "plants")
         affichage(plants);
         modal.classList.add("hidden")
+        showsuccess("Plante ajoutée avec succès !")
         addform.reset()
     }
 })
@@ -124,7 +125,7 @@ addform.addEventListener("submit", (e) => {
 // update form eventlisner
 updateform.addEventListener("submit", (e) => {
     e.preventDefault()
-    validatename(updateform)
+    validatename(updateform,[])
     validatescname(updateform)
     validateEmptyFlied(updateform, "category")
     validateEmptyFlied(updateform, "exposition")
@@ -147,6 +148,7 @@ updateform.addEventListener("submit", (e) => {
         sauvegarder(plants, "plants")
         affichage(plants);
         updatemodal.classList.add("hidden")
+        showsuccess("Plante modifiée avec succès !")
         updateform.reset()
     }
 })
@@ -177,6 +179,19 @@ sort.addEventListener("change", (e) => {
 async function updateWeather() {
     console.log("from updating weather");
     meteodata = charger("meteo")
+    console.log(meteodata)
+    if(meteodata.length<=0){
+        console.log("ey from m");
+        const apidata = await loadmetio("safi")
+        meteodata = {
+            ville: "safi",
+            temperature_2m: apidata.current.temperature_2m,
+            wind_speed_10m: apidata.current.wind_speed_10m,
+            precipitation: apidata.current.precipitation,
+            lastupdate: Date.now()
+        }
+        sauvegarder(meteodata, "meteo")
+    }
     if (Date.now() - meteodata.lastupdate >= 30 * 60 * 1000) {
         const apidata = await loadmetio(meteodata.ville)
         meteodata = {
@@ -200,10 +215,7 @@ console.log("from updating weather");
 updateWeather()
 
 
-
 // meteo(meteodata)
-
-// updateWeather()
 
 setInterval(updateWeather, 30 * 60 * 1000);
 setInterval(() => {
