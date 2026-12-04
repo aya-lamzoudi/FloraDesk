@@ -89,7 +89,7 @@
             <article class="flex flex-col gap-3  border border-[#e5e1d6] rounded-xl p-6 shadow-sm bg-[#D3E8EE]">
                 <p class="text-lg text-gray-700 font-sans ">Références en stock</p>
                 <h2 id="total-references" class="text-3xl font-bold text-[#2f6040] mt-1">
-                    
+
                 </h2>
             </article>
 
@@ -97,7 +97,7 @@
             <article class="flex flex-col gap-3 bg-[#DCEEF2]  border border-[#e5e1d6] rounded-xl p-6 shadow-sm">
                 <p class="text-lg text-gray-700 font-sans ">Unités en stock</p>
                 <h2 id="total-quantity" class="text-3xl font-bold text-[#2f6040] mt-1">
-                    
+
                 </h2>
             </article>
 
@@ -230,7 +230,7 @@
                         </h3>
 
                         <p id="weather-advice" class="text-sm text-gray-600 mt-1">
-                            
+
                         </p>
                     </div>
                 </div>
@@ -259,7 +259,7 @@
 
                 <form id="city-form" class="flex w-full gap-2 sm:max-w-[320px]">
 
-                  <input type="text" id="city" placeholder="Ex : Safi" required class="min-w-0 flex-1 rounded-xl border border-[#d6d2c7]
+                    <input type="text" id="city" placeholder="Ex : Safi" required class="min-w-0 flex-1 rounded-xl border border-[#d6d2c7]
                    bg-[#f8faf6] px-4 py-3 text-sm font-medium
                    text-slate-800 outline-none transition
                    focus:border-[#28583b] focus:ring-2
@@ -542,9 +542,10 @@
                                 Image <span class="font-normal text-gray-500">(optionnelle)</span>
                             </label>
 
-                            <input type="file" id="plant-image" name="image" accept="image/*" class="w-full cursor-pointer rounded-xl border border-gray-300
-                                    bg-white text-sm text-slate-600 file:mr-4 file:cursor-pointer file:rounded-lg file:border-0 file:bg-gray-100 file:px-4 file:py-3
-                                    file:font-semibold file:text-slate-800 hover:file:bg-gray-200">
+                            <input type="url" id="plant-image" name="image" placeholder="https://example.com/plant.jpg"
+                                class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3
+                                        text-sm text-slate-600 outline-none transition
+                                        focus:border-green-600 focus:ring-2 focus:ring-green-100">
                         </div>
 
                     </div>
@@ -727,9 +728,10 @@
                                 Image <span class="font-normal text-gray-500">(optionnelle)</span>
                             </label>
 
-                            <input type="file" id="plant-image" name="image" accept="image/*" class="w-full cursor-pointer rounded-xl border border-gray-300
-                                    bg-white text-sm text-slate-600 file:mr-4 file:cursor-pointer file:rounded-lg file:border-0 file:bg-gray-100 file:px-4 file:py-3
-                                    file:font-semibold file:text-slate-800 hover:file:bg-gray-200">
+                            <input type="url" id="plant-image" name="image" placeholder="https://example.com/plant.jpg"
+                                class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3
+                                    text-sm text-slate-600 outline-none transition
+                                    focus:border-green-600 focus:ring-2 focus:ring-green-100">
                         </div>
 
                     </div>
@@ -814,53 +816,97 @@
             </div>
         </section>
 
+        <!-- success msg -->
+        <div id="success-msg" class="hidden fixed top-15 right-5 z-50 flex items-center gap-3
+           bg-green-50 border border-green-200 text-green-800
+           px-5 py-4 rounded-xl shadow-lg min-w-[300px]
+           transition-all duration-500">
 
-        <template>
-            <!-- EMPTY STATE -->
-            <div id="empty-state" class="hidden text-center py-12">
-                <p class="text-xl font-semibold">Aucune plante trouvée </p>
-                <p class="text-gray-500 mt-2">
-                    Essayez de modifier votre recherche ou vos filtres.
+            <!-- Success icon -->
+            <div class="flex items-center justify-center w-9 h-9
+                bg-green-100 rounded-full shrink-0">
+                <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                </svg>
+            </div>
+
+            <!-- Message -->
+            <div>
+                <!-- <p class="font-semibold text-sm">Success!</p> -->
+                <p id="success-text" class="text-sm text-green-700">
+
                 </p>
             </div>
-            <!-- Plant Card 1 -->
-            <article class="bg-white rounded-xl overflow-hidden border border-[#e5e1d6] shadow-sm">
+        </div>
+        <!-- msg de Error -->
+        <div id="error-msg" class="hidden fixed top-15 right-5 z-50 flex items-center gap-3
+           bg-red-50 border border-red-200 text-red-800
+           px-5 py-4 rounded-xl shadow-lg min-w-[300px]
+           transition-all duration-300">
 
-                <div class="h-[125px] bg-[#e3efdf] flex items-center justify-center">
-                    <img src="" alt="" class="w-full h-full object-cover"
-                        onerror="this.onerror=null; this.src='./img/default-img.jpg';">
-                </div>
+            <!-- Error icon -->
+            <div class="flex items-center justify-center w-9 h-9
+                bg-red-100 rounded-full shrink-0">
+                <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 6l12 12M18 6L6 18" />
+                </svg>
+            </div>
 
-                <div class="p-4">
-                    <h3 class="font-bold text-lg">Basilic</h3>
-                    <p class="text-sm text-gray-500 italic">Ocimum basilicum</p>
+            <!-- Message -->
+            <div>
 
-                    <p class="text-sm text-[#2f6040] font-semibold mt-1">
-                        Aromatique
-                    </p>
+                <p id="error-text" class="text-sm text-red-700">
+                    Something went wrong.
+                </p>
+            </div>
+        </div>
 
-                    <div class="flex justify-between text-sm mt-3">
-                        <span>Quantité : 24</span>
-                        <span class="font-bold">15 DH</span>
-                    </div>
 
-                    <div id="update-plant" class="grid grid-cols-2 gap-2 mt-4">
-                        <button class="border border-[#2f6040] text-[#2f6040]
-                                           rounded-lg py-2 hover:bg-[#e3efdf]">
-                            Modifier
-                        </button>
-
-                        <button id="delete-plant" class="border border-red-400 text-red-600
-                                           rounded-lg py-2 hover:bg-red-50">
-                            Supprimer
-                        </button>
-                    </div>
-                </div>
-            </article>
-        </template>
 
     </main>
+    <template>
+        <!-- EMPTY STATE -->
+        <div id="empty-state" class="hidden text-center py-12">
+            <p class="text-xl font-semibold">Aucune plante trouvée </p>
+            <p class="text-gray-500 mt-2">
+                Essayez de modifier votre recherche ou vos filtres.
+            </p>
+        </div>
+        <!-- Plant Card 1 -->
+        <article class="bg-white rounded-xl overflow-hidden border border-[#e5e1d6] shadow-sm">
 
+            <div class="h-[125px] bg-[#e3efdf] flex items-center justify-center">
+                <img src="" alt="" class="w-full h-full object-cover"
+                    onerror="this.onerror=null; this.src='./img/default-img.jpg';">
+            </div>
+
+            <div class="p-4">
+                <h3 class="font-bold text-lg">Basilic</h3>
+                <p class="text-sm text-gray-500 italic">Ocimum basilicum</p>
+
+                <p class="text-sm text-[#2f6040] font-semibold mt-1">
+                    Aromatique
+                </p>
+
+                <div class="flex justify-between text-sm mt-3">
+                    <span>Quantité : 24</span>
+                    <span class="font-bold">15 DH</span>
+                </div>
+
+                <div id="update-plant" class="grid grid-cols-2 gap-2 mt-4">
+                    <button class="border border-[#2f6040] text-[#2f6040]
+                                           rounded-lg py-2 hover:bg-[#e3efdf]">
+                        Modifier
+                    </button>
+
+                    <button id="delete-plant" class="border border-red-400 text-red-600
+                                           rounded-lg py-2 hover:bg-red-50">
+                        Supprimer
+                    </button>
+                </div>
+            </div>
+        </article>
+    </template>
 </body>
 
 </html>

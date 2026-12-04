@@ -2,7 +2,8 @@ export function validatename(form,plants) {
 
     let name = form.querySelector("#common-name").value;
     let error = form.querySelector("#name-err");
-    let found= plants.some((element)=>element.name.toLowerCase() === name.toLowerCase())
+    
+    let found= plants.some((element)=>element.name.toLowerCase() === name.toLowerCase())||false
     console.log(found)
      if(found){
         error.innerText = "this plante is already exist";
@@ -40,3 +41,4 @@ export function validateEmptyFlied(form,id) {
         error.innerText = "";
     }
 }
+
