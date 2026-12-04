@@ -180,7 +180,7 @@ async function updateWeather() {
     console.log("from updating weather");
     meteodata = charger("meteo")
     console.log(meteodata)
-    if(meteodata.length<=0){
+    if(meteodata.length<=0 || Date.now() - meteodata.lastupdate >= 30 * 60 * 1000){
         console.log("ey from m");
         const apidata = await loadmetio("safi")
         meteodata = {
@@ -192,17 +192,7 @@ async function updateWeather() {
         }
         sauvegarder(meteodata, "meteo")
     }
-    if (Date.now() - meteodata.lastupdate >= 30 * 60 * 1000) {
-        const apidata = await loadmetio(meteodata.ville)
-        meteodata = {
-            ville: meteodata.ville,
-            temperature_2m: apidata.current.temperature_2m,
-            wind_speed_10m: apidata.current.wind_speed_10m,
-            precipitation: apidata.current.precipitation,
-            lastupdate: Date.now()
-        }
-        sauvegarder(meteodata, "meteo")
-    }
+
     meteo(meteodata)
 }
 
