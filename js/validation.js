@@ -42,3 +42,15 @@ export function validateEmptyFlied(form,id) {
     }
 }
 
+
+export function validateville(input){
+    const err=document.querySelector("#search-err");
+  if(input==="") {
+    err.innerText="this flied should not be empty";
+    return false
+}
+  else {
+    err.innerText="";
+    return true;
+}
+}

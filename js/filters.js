@@ -17,9 +17,7 @@ function sortPlants(plants, tri) {
 
     let compare = sortOptions[tri];
 
-    if (!compare) compare = sortOptions["name-asc"];
-
-    return plants.toSorted(compare);
+    return plants.sort(compare);
 }
 
 

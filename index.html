@@ -23,7 +23,7 @@
 
             <!-- Logo  -->
             <div class="logo flex gap-2 items-center shrink-0">
-                <img src="./img/logo.png" alt="logo" class="w-[130px] h-[59px] ">
+                <a href="./index.html"><img src="./img/logo.png" alt="logo" class="w-[130px] h-[59px] "></a>
             </div>
 
             <!-- Navigation  -->
@@ -48,10 +48,9 @@
 
     <!-- MAIN -->
     <main class="pt-[20px] px-[30px] pb-10 max-[767px]:px-4 bg-zinc-100">
-
-
         <!-- DASHBOARD TITLE -->
-        <section
+
+        <section id="title"
             class="mb-5 overflow-hidden shadow-[0_-4px_8px_rgba(40,88,59,0.08),0_4px_8px_rgba(40,88,59,0.08)] sm:p-7 ">
             <div class="flex items-center justify-between gap-4 p-3">
 
@@ -79,9 +78,8 @@
             </div>
         </section>
 
-
-
         <!-- KPI CARDS -->
+
         <section class="statistique grid grid-cols-3 gap-4 mb-7
                         max-[767px]:grid-cols-1">
             <article
@@ -133,11 +131,7 @@
             <div class="mb-6 flex items-center justify-between gap-3">
 
                 <div class="flex items-center gap-3">
-                    <!-- <div class="flex h-11 w-11 items-center justify-center
-                             rounded-xl bg-[#28583b] text-white">
-                        <i class="fa-solid fa-leaf text-xl"></i>
-                    </div> -->
-
+                    
                     <div>
                         <h2 class="text-xl font-bold text-[#28583b]">
                             <span class="city">Safi</span>, Morroco, Africa
@@ -182,7 +176,7 @@
                 </div>
 
 
-                <!-- WEATHER DETAILS -->
+                <!-- WEATHER DETAILS wind && presipitation-->
                 <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:col-span-2 ">
 
                     <!-- WIND -->
@@ -231,6 +225,8 @@
                 </div>
 
             </div>
+
+
             <!-- PLANT CARE ADVICE -->
             <div id="conseil" class=" mt-5 rounded-2xl border border-green-200 bg-green-50 p-2 pl-8">
 
@@ -241,7 +237,7 @@
                         </h3>
 
                         <p id="weather-advice" class="text-sm text-gray-600 mt-1">
-
+ 
                         </p>
                     </div>
                 </div>
@@ -270,7 +266,7 @@
 
                 <form id="city-form" class="flex w-full gap-2 sm:max-w-[320px]">
 
-                    <input type="text" id="city" placeholder="Ex : Safi" required class="min-w-0 flex-1 rounded-xl border border-[#d6d2c7]
+                    <input type="text" id="city" placeholder="Ex : Safi" class="min-w-0 flex-1 rounded-xl border border-[#d6d2c7]
                    bg-[#f8faf6] px-4 py-3 text-sm font-medium
                    text-slate-800 outline-none transition
                    focus:border-[#28583b] focus:ring-2
@@ -281,9 +277,11 @@
                    hover:bg-[#1e462e] active:scale-95">
                         Rechercher
                     </button>
-
+                  
                 </form>
+                 
             </div>
+            <p id="search-err" class=" mt-1 text-sm text-red-600 font-bold flex justify-end mr-10"></p>
             <!-- WEATHER STATUS -->
             <div id="weather-status" class="mt-4">
 
@@ -370,6 +368,7 @@
                         <option value="Plante d'intérieur">Plante d'intérieur</option>
                         <option value="Arbre fruitier">Arbre fruitier</option>
                         <option value="Succulente">Succulente</option>
+                        <option value="Plante ornementale">Plante ornementale</option>
                     </select>
                 </div>
 
@@ -402,6 +401,7 @@
 
 
         </section>
+
 
         <!--  condidat popup -->
 
@@ -807,8 +807,6 @@
                 </p>
             </div>
         </div>
-
-
 
     </main>
     <template>

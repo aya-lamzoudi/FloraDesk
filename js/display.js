@@ -1,7 +1,8 @@
 
 import { filter } from "./filters.js";
-export function affichage(arr) {
 
+
+export function affichage(arr) {
     arr = filter(arr);
 
     const container = document.querySelector("#plants-container")
@@ -21,7 +22,7 @@ export function affichage(arr) {
     }
     arr.forEach(element => {
         const article = document.createElement("article");
-        article.className = "bg-white rounded-xl overflow-hidden border border-[#e5e1d6] shadow-sm flex flex-col "
+        article.className = "article bg-white rounded-xl overflow-hidden border border-[#e5e1d6] shadow-sm flex flex-col "
         article.dataset.id = element.id
         article.innerHTML = `
                <div class="h-[125px] bg-[#e3efdf] flex items-center justify-center relative">
@@ -66,54 +67,9 @@ export function affichage(arr) {
                         </div>
                     </div>
         `
-        //         article.innerHTML = `
-        // <div class="h-[125px] bg-[#e3efdf] flex items-center justify-center relative">
-        //     <span id="critique" class=" absolute bg-red-600 p-1 rounded-full top-1 right-1 text-[12px] font-bold hidden"> Stock
-        //         critique </span>
-        //     <img src="${element.image}" alt="${element.name}" class="image-path w-full h-full object-cover"
-        //         onerror="this.onerror=null; this.src='./img/default-img.png';">
-        // </div>
-
-        // <div class="p-4">
-        //     <h3 id="name" class="plant-name font-bold text-lg h-[50px] flex items-center">${element.name}</h3>
-        //     <p id="scientificName" class="plantsc-name text-sm text-gray-500 italic">${element.scientificName}</p>
-
-        //     <p id="category" class="text-sm text-[#2f6040] font-semibold m-1">
-        //         ${element.category}
-        //     </p>
-        //     <div class="flex justify-between text-[13px] mt-1">
-
-        //         <span id="exposition" class="inline-flex items-center gap-1 rounded-full
-        //                                 px-2 py-1 font-medium bg-green-100 text-green-700">
-        //             ${element.exposition}
-        //         </span>
-        //         <p class="inline-flex items-center gap-1 rounded-[10px]
-        //                                 px-3 py-1 font-medium bg-indigo-100 text-indigo-700">
-        //             watering: <span id="watering">${element.watering} </span>
-        //         </p>
-
-        //     </div>
-        //     <div class="flex justify-between text-sm mt-3">
-        //         <span>Quantité : <span id="quantity">${element.quantity}</span> </span>
-        //         <span class="font-bold"><span id="price">${element.price}</span> DH</span>
-        //     </div>
-
-        // <div class="mt-auto grid grid-cols-2 gap-2 pt-3 sm:pt-4">
-        //                             <button id="update-plant" class="rounded-lg border border-[#2f6040] py-1.5 sm:py-2
-        //                                      text-xs sm:text-sm font-medium text-[#2f6040] transition hover:bg-[#e3efdf]">
-        //                                 Modifier
-        //                             </button>
-
-        //                             <button id="delete-plant" class="rounded-lg border border-red-400 py-1.5 sm:py-2
-        //                                     text-xs sm:text-sm font-medium text-red-600 transition hover:bg-red-50">
-        //                                 Supprimer
-        //                             </button>
-        //                         </div>
-        // </div>
-        // `
         if (element.quantity <= 5) article.querySelector("#critique").classList.remove("hidden")
         container.appendChild(article)
-        statiqtique(arr)
+        kpi(arr)
     });
 }
 
@@ -136,7 +92,7 @@ export function Delete(plants, updateid) {
     plants.splice(index, 1)
 }
 
-function statiqtique(array) {
+function kpi(array) {
     const totalreferences = document.querySelector("#total-references")
     const totalquantity = document.querySelector("#total-quantity")
     const totalvalue = document.querySelector("#total-value")
@@ -157,8 +113,10 @@ export function meteo(object) {
     document.querySelector("#weather-error").classList.add("hidden")
     document.querySelector("#weather-loader").classList.add("hidden")
     document.querySelector("#city-error").classList.add("hidden")
+    //vider input
     const meteo = document.querySelector("#meteo");
     meteo.querySelector("#city").value = ""
+    //display info meteo
     meteo.querySelector("#city-name").innerText = object.ville
     meteo.querySelector(".city").innerText = object.ville
     meteo.querySelector("#temperature").innerText = `${object.temperature_2m}`
