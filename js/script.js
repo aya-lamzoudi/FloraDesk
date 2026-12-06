@@ -1,6 +1,6 @@
 import { loadData, loadmetio } from "./api.js";
 import { affichage, update, Delete, meteo, updateWeatherdate } from "./display.js";
-import { validatename, validatescname, validateEmptyFlied } from "./validation.js";
+import { validatename, validatescname, validateEmptyFlied, validateville } from "./validation.js";
 import { togglepopup, showsuccess } from "./interface.js";
 import { filters } from "./filters.js"
 
@@ -9,6 +9,7 @@ import { charger, sauvegarder } from "./localestorage.js";
 //  get data from local storage or api
 let plants = charger("plants");
 console.log("local", plants)
+
 if (plants.length <= 0) {
     console.log("localstorage data")
     const data = await loadData()
@@ -17,8 +18,6 @@ if (plants.length <= 0) {
     sauvegarder(plantsjson, "plants")
     plants = charger("plants");
 }
-
-let id = 100;
 affichage(plants);
 
 
@@ -29,16 +28,19 @@ const updatemodal = document.querySelector("#update-modal")
 const updateform = updatemodal.querySelector("#update-plant-form")
 let updateid;
 
-console.log("try", filters)
+
 addbtn.addEventListener("click", (e) => {
     e.stopPropagation()
     modal.classList.remove("hidden")
 })
+//event lisner sur btn of modal
+
 modal.addEventListener("click", (e) => {
     if (e.target.id == "close-btn" || e.target.id == "popup-cancel" || e.target.id === e.currentTarget.id) {
         modal.classList.add("hidden")
     }
 })
+//event lisner sur btn of updatemodal
 
 updatemodal.addEventListener("click", (e) => {
     if (e.target.id == "close-btn" || e.target.id == "popup-cancel" || e.target.id === e.currentTarget.id) {
@@ -46,44 +48,44 @@ updatemodal.addEventListener("click", (e) => {
 
     }
 })
-//event lisner sur article container
-
+//event lisner sur article container pour modier / supprimer aplante
 
 const articlecontainer = document.querySelector("#plants-container")
 
 articlecontainer.addEventListener("click", (e) => {
 
     let article = e.target.closest("article")
-    console.log(article)
+    //stocket article's id
     updateid = article.dataset.id
-    console.log(id)
-    console.log(e.target)
-    if (e.target.id == "delete-plant") {
+
+    if (e.target.id == "update-plant") {
+        togglepopup(article)
+        
+    }
+
+    if (e.target.id === "delete-plant") {
+        //aficher confirm modele
         const confirm = document.querySelector("#confirme-delete")
         confirm.classList.remove("hidden")
+        //add eventlisner sur confirm modele
         confirm.addEventListener("click", (e) => {
-            // console.log(e.target)
+
             if (e.target.id == "delete-close-btn" || e.target.id == "delete-cancel-btn") {
                 confirm.classList.add("hidden")
 
             } else if (e.target.id == "delete-confirm-btn") {
-                console.log(plants.length)
+
                 Delete(plants, updateid)
-                console.log(plants.length)
                 sauvegarder(plants, "plants")
                 affichage(plants)
-
                 confirm.classList.add("hidden")
 
             }
         })
-
     }
-    if (e.target.id == "update-plant") {
-        togglepopup(article)
 
-    }
 })
+
 // add form event lisner
 addform.addEventListener("submit", (e) => {
     e.preventDefault()
@@ -111,8 +113,9 @@ addform.addEventListener("submit", (e) => {
             "watering": addform.querySelector(`#watering`).value,
             "quantity": addform.querySelector(`#quantity`).value,
             "price": addform.querySelector(`#price`).value,
-            "image": addform.querySelector(`#plant-image`).value ?? './img/default-img.png',
+            "image": addform.querySelector(`#plant-image`).value,
         }
+        
         plants.push(newplant)
         sauvegarder(plants, "plants")
         affichage(plants);
@@ -120,12 +123,13 @@ addform.addEventListener("submit", (e) => {
         showsuccess("Plante ajoutée avec succès !")
         addform.reset()
     }
+
 })
 
 // update form eventlisner
 updateform.addEventListener("submit", (e) => {
     e.preventDefault()
-    validatename(updateform,[])
+    validatename(updateform, [])
     validatescname(updateform)
     validateEmptyFlied(updateform, "category")
     validateEmptyFlied(updateform, "exposition")
@@ -158,18 +162,18 @@ updateform.addEventListener("submit", (e) => {
 
 //recherch
 const input = document.querySelector("#search")
-input.addEventListener("input", (e) => {
+input.addEventListener("input", () => {
     filters.recherch = input.value
     affichage(plants)
 })
 const category = document.querySelector("#category")
-category.addEventListener("change", (e) => {
+category.addEventListener("change", () => {
     filters.category = category.value
     console.log(filters)
     affichage(plants)
 })
 const sort = document.querySelector("#sort")
-sort.addEventListener("change", (e) => {
+sort.addEventListener("change", () => {
     console.log(sort.value)
     filters.sort = sort.value
     console.log(filters)
@@ -180,7 +184,7 @@ async function updateWeather() {
     console.log("from updating weather");
     meteodata = charger("meteo")
     console.log(meteodata)
-    if(meteodata.length<=0 || Date.now() - meteodata.lastupdate >= 30 * 60 * 1000){
+    if (meteodata.length <= 0 || Date.now() - meteodata.lastupdate >= 30 * 60 * 1000) {
         console.log("ey from m");
         const apidata = await loadmetio("safi")
         meteodata = {
@@ -199,13 +203,9 @@ async function updateWeather() {
 let ville
 let meteodata
 // afficher weather
-
-console.log("from updating weather");
-// meteodata = charger("meteo")
 updateWeather()
 
 
-// meteo(meteodata)
 
 setInterval(updateWeather, 30 * 60 * 1000);
 setInterval(() => {
@@ -218,18 +218,20 @@ setInterval(() => {
 document.querySelector("#city-form").addEventListener("submit", async (e) => {
     e.preventDefault()
     ville = document.querySelector("#city").value
-    meteodata = await loadmetio(ville)
-    if (!meteodata) return;
-    console.log("test err")
-    const meteoobj = {
-        ville: ville.toLowerCase(),
-        temperature_2m: meteodata.current.temperature_2m,
-        wind_speed_10m: meteodata.current.wind_speed_10m,
-        precipitation: meteodata.current.precipitation,
-        lastupdate: Date.now()
+    if (validateville(ville)) {
+        meteodata = await loadmetio(ville)
+        if (!meteodata) return;
+        console.log("test err")
+        const meteoobj = {
+            ville: ville.toLowerCase(),
+            temperature_2m: meteodata.current.temperature_2m,
+            wind_speed_10m: meteodata.current.wind_speed_10m,
+            precipitation: meteodata.current.precipitation,
+            lastupdate: Date.now()
+        }
+        sauvegarder(meteoobj, "meteo")
+        meteodata = charger("meteo")
+        meteo(meteodata)
     }
-    sauvegarder(meteoobj, "meteo")
-    meteodata = charger("meteo")
-    meteo(meteodata)
 })
 

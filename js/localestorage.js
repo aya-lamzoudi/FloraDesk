@@ -1,4 +1,4 @@
-const CLE = 'plants';
+
 
 export function sauvegarder(plants,CLE) {
     localStorage.setItem(CLE, JSON.stringify(plants));

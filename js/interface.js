@@ -9,13 +9,11 @@ export function togglepopup(article) {
         form.querySelector(`#watering`).value = article.querySelector("#watering").textContent.trim();
         form.querySelector(`#quantity`).value = article.querySelector("#quantity").textContent.trim();
         form.querySelector(`#price`).value = article.querySelector("#price").textContent.trim();
-        // form.querySelector(`#plant-image`).value = article.querySelector(".image-path")
+
     }
     modal.classList.remove("hidden");
 
 }
-
-
 
 
 export function showsuccess(message) {
@@ -31,15 +29,3 @@ export function showsuccess(message) {
 }
 
 
-
-export function showerror(message) {
-    const error = document.querySelector("#error-msg");
-    const text = document.querySelector("#error-text");
-
-    text.innerText = message;
-    error.classList.remove("hidden");
-
-    setTimeout(() => {
-        error.classList.add("hidden");
-    }, 3000);
-}
