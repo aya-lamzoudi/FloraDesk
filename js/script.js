@@ -186,7 +186,8 @@ async function updateWeather() {
     console.log(meteodata)
     if (meteodata.length <= 0 || Date.now() - meteodata.lastupdate >= 30 * 60 * 1000) {
         console.log("ey from m");
-        const apidata = await loadmetio("safi")
+        if(!ville) ville="safi"
+        const apidata = await loadmetio(ville);
         meteodata = {
             ville: "safi",
             temperature_2m: apidata.current.temperature_2m,
